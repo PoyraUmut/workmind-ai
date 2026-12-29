@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: workmind-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-workmind}
+      POSTGRES_USER: ${POSTGRES_USER:-workmind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-workmind-password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - workmind-postgres-data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-workmind} -d ${POSTGRES_DB:-workmind}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  workmind-postgres-data:
