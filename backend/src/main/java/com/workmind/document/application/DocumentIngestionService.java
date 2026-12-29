@@ -4,6 +4,7 @@ import com.workmind.document.api.DocumentController.DocumentUploadResponse;
 import com.workmind.document.domain.DocumentChunker;
 import com.workmind.document.infrastructure.DocumentRepository;
 import com.workmind.document.infrastructure.DocumentStorage;
+import com.workmind.knowledge.application.DocumentEmbeddingService;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -27,6 +28,7 @@ public class DocumentIngestionService {
     private final DocumentRepository documentRepository;
     private final DocumentStorage documentStorage;
     private final DocumentChunker chunker;
+    private final DocumentEmbeddingService documentEmbeddingService;
     private final long maxFileSize;
     private final boolean uploadEnabled;
 
@@ -34,11 +36,13 @@ public class DocumentIngestionService {
             DocumentRepository documentRepository,
             DocumentStorage documentStorage,
             DocumentChunker chunker,
+            DocumentEmbeddingService documentEmbeddingService,
             @Value("${workmind.documents.max-file-size:10485760}") long maxFileSize,
             @Value("${workmind.documents.upload-enabled:false}") boolean uploadEnabled) {
         this.documentRepository = documentRepository;
         this.documentStorage = documentStorage;
         this.chunker = chunker;
+        this.documentEmbeddingService = documentEmbeddingService;
         this.maxFileSize = maxFileSize;
         this.uploadEnabled = uploadEnabled;
     }
@@ -89,7 +93,17 @@ public class DocumentIngestionService {
             documentStorage.delete(id);
             throw exception;
         }
-        return new DocumentUploadResponse(id, filename, pageCount, chunks.size(), "INGESTED");
+
+        String status;
+        try {
+            documentEmbeddingService.index(id, filename, chunks);
+            documentRepository.updateStatus(id, "INDEXED", OffsetDateTime.now());
+            status = "INDEXED";
+        } catch (RuntimeException exception) {
+            documentRepository.updateStatus(id, "EMBEDDING_FAILED", null);
+            status = "EMBEDDING_FAILED";
+        }
+        return new DocumentUploadResponse(id, filename, pageCount, chunks.size(), status);
     }
 
     private void validate(MultipartFile file) {
