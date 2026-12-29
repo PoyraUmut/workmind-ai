@@ -68,7 +68,7 @@ The backend includes springdoc-openapi 2.10.3, compatible with the Spring Boot 3
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
 
-The documentation endpoints are currently unauthenticated to make local exploration straightforward. Before public production deployment, disable or protect these endpoints if the API surface should not be public. Swagger UI does not bypass API authentication; protected API operations still require a valid Bearer JWT.
+The documentation endpoints are currently unauthenticated to make local exploration straightforward. Set `API_DOCS_ENABLED=false` in the deployment environment to disable both endpoints before public production deployment when the API surface should not be public. Swagger UI does not bypass API authentication; protected API operations still require a valid Bearer JWT.
 
 ## Authentication
 
