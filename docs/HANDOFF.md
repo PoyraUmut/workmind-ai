@@ -22,7 +22,9 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Organization registration/login, HS256 JWT authentication, Owner/Admin upload authorization, organization-scoped retrieval, and cited RAG chat are implemented.
 - PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector extension/vector_store initialization, and organization-owned document/chunk persistence.
 - Testcontainers is pinned to 1.21.4 to support current Docker API versions. GitHub Actions run 52 passed on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`; all 9 tests passed with 0 skips.
-- No local Docker Compose startup or live OpenAI chat/embedding call is verified.
+- React + TypeScript UI is implemented for registration/login, PDF upload, and cited chat; Vite proxies API requests to the backend.
+- Frontend CI run 3 passed the production build on commit `a5c4bd1332ab6121ab4c98ebdca81976d9a8e2a7`.
+- No local Docker Compose startup, browser flow, or live OpenAI chat/embedding call is verified.
 - No user-side action currently blocks further repository work.
 
 ## Immediate next actions
@@ -41,8 +43,9 @@ When the user has PC access, run one consolidated verification pass:
 2. Run `docker compose up -d postgres` and confirm the container is healthy.
 3. Run `mvn -f backend/pom.xml test` (includes Testcontainers integration tests; Testcontainers 1.21.4 is pinned for current Docker API compatibility).
 4. Run `mvn -f backend/pom.xml spring-boot:run` and confirm Flyway migrations and PgVectorStore initialization complete.
-5. Register an organization, log in, upload a small text-based PDF, confirm status `INDEXED`, then ask a question whose answer is in that PDF and verify citation filename/page.
-6. Confirm an unauthenticated chat request is rejected and a user from another organization cannot retrieve the document.
+5. In a second terminal, run `cd frontend && npm install && npm run dev`, then open `http://localhost:5173`.
+6. Register an organization, log in, upload a small text-based PDF, confirm status `INDEXED`, then ask a question whose answer is in that PDF and verify citation filename/page.
+7. Confirm an unauthenticated chat request is rejected and a user from another organization cannot retrieve the document.
 
 Record OS and Java/Maven/Docker versions and pass/fail outcomes. Never ask for a secret to be pasted into chat.
 
