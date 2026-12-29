@@ -1,27 +1,47 @@
 # Setup
 
-This guide is expanded as implementation files are added. Commands must not be labelled tested until executed.
+Commands below describe the intended workflow. They are not marked as executed until verified.
 
 ## Prerequisites
 - Java 21 JDK
-- Maven wrapper (preferred)
-- Node.js LTS and npm
-- Docker with Compose
-- LLM provider API key for live calls
+- Maven 3.9+
+- Docker with Compose (database phase)
+- LLM provider API key for live model calls
 
-## Secrets
-Keep local secrets in environment variables or an ignored `.env`. Commit only placeholder values in `.env.example`. Never commit API keys, passwords, access tokens, private company documents, or production data.
+## Backend
+From repository root:
 
-## Planned local services
-Docker Compose will provide PostgreSQL with pgvector. Image tag, ports, database credentials, and environment variable names will be recorded when the compose file is implemented.
-
-## Planned commands
 ```bash
-./mvnw -f backend/pom.xml test
-./mvnw -f backend/pom.xml spring-boot:run
-cd frontend && npm ci && npm run dev
+mvn -f backend/pom.xml test
+mvn -f backend/pom.xml spring-boot:run
 ```
-These are placeholders until files exist and commands are verified.
+
+The Maven Wrapper will be added so contributors can build without a separately installed Maven version.
+
+## Environment
+Copy `.env.example` values into your shell or IDE run configuration. Set `OPENAI_API_KEY` to a valid key before making live chat requests. Never commit the real key. The fallback placeholder allows configuration to be present but cannot authenticate provider requests.
+
+Optional settings:
+- `OPENAI_CHAT_MODEL` (default: `gpt-4.1-mini`)
+- `SERVER_PORT` (default: `8080`)
+
+## Chat endpoint
+`POST /api/v1/chat`
+
+Request:
+```json
+{"message":"Hello"}
+```
+
+Response:
+```json
+{"answer":"..."}
+```
+
+Messages must be non-blank and at most 4,000 characters. The API returns a generic provider error response rather than exposing provider exception details.
+
+## Health
+Spring Boot Actuator exposes the health endpoint at `/actuator/health`.
 
 ## Verification record
-Record OS and Java/Node/Docker versions, commands, and pass/fail outcomes after local validation. Never report an unrun command as successful.
+Not yet run in a local environment. Record OS and Java/Maven/Docker versions, commands, and pass/fail outcomes after execution.
