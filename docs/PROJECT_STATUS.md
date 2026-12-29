@@ -33,13 +33,13 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Remaining work
 
-- [ ] Switch the regular backend CI workflow to the committed Maven Wrapper and verify the resulting run.
-- [ ] Add a live/opt-in model evaluation runner after creating a synthetic policy corpus and strict cost guardrails.
-- [ ] Add an opt-in integration test for the complete PDF-to-real-embedding-to-pgvector retrieval path; current PDF ingestion unit tests mock the embedding adapter.
+- [x] Switch the regular Backend CI workflow to the committed Maven Wrapper. The workflow is awaiting verification on its first wrapper-based run.
+- [x] Add a synthetic fictional policy corpus and an opt-in live RAG evaluation test with a two-question cap, 300-token chat output limit, and no real customer data. It is skipped in normal CI unless `WORKMIND_LIVE_EVAL=true`; live provider execution remains unverified.
+- [ ] Verify the opt-in live RAG evaluation test in a controlled local environment with Docker and an API key. Add deterministic pgvector integration coverage with test embeddings if useful; the live runner currently exercises the real provider path.
 - [ ] Decide whether manager approval/rejection is needed for the portfolio workflow; it is not implemented.
 - [ ] Add production deployment safeguards: managed object storage, TLS/reverse proxy, backups, monitoring, secret management, and production identity controls.
 - [ ] Add finer document-level visibility rules only if private documents within an organization become a real product requirement.
 
 ## Current milestone
 
-Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Swagger/OpenAPI support and the API documentation disable switch passed Backend CI and Container CI. The official Maven Wrapper has been generated and executed successfully with all 16 backend tests passing. Live OpenAI behavior and user-local runtime behavior remain unverified.
+Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Swagger/OpenAPI support and the API documentation disable switch passed Backend CI and Container CI. The official Maven Wrapper 3.3.4 is committed and has run successfully with all 16 backend tests passing. A cost-limited, opt-in live RAG evaluation runner and synthetic corpus are now committed; real-provider execution remains unverified.
