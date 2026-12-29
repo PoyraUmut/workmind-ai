@@ -22,8 +22,9 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Organization registration/login, HS256 JWT authentication, Owner/Admin upload authorization, organization-scoped retrieval, and cited RAG chat are implemented.
 - PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector extension/vector_store initialization, and organization-owned document/chunk persistence.
 - Testcontainers is pinned to 1.21.4 to support current Docker API versions. GitHub Actions run 52 passed on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`; all 9 tests passed with 0 skips.
-- React + TypeScript UI is implemented for registration/login, PDF upload, and cited chat; Vite proxies API requests to the backend.
+- React + TypeScript UI is implemented for registration/login, PDF upload, cited chat, and persistent conversation history; Vite proxies API requests to the backend.
 - Frontend CI run 3 passed the production build on commit `a5c4bd1332ab6121ab4c98ebdca81976d9a8e2a7`.
+- Conversation history is stored per user, with messages and citations. Backend CI run 67 passed all 11 tests, including Testcontainers coverage for conversation persistence and ownership isolation.
 - No local Docker Compose startup, browser flow, or live OpenAI chat/embedding call is verified.
 - No user-side action currently blocks further repository work.
 
@@ -31,11 +32,10 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 1. Add Maven Wrapper and keep CI reproducible.
 2. Add PostgreSQL/Testcontainers integration tests for migrations, vector metadata filters, and document ingestion.
 3. Add document-level ACLs if the product requires private documents within one organization.
-4. Add conversation persistence and context-aware chat history.
-5. Add a React UI for registration, login, PDF upload, and cited chat.
-6. Add narrowly scoped tool calling with application authorization and confirmation.
-7. Add evaluation, deployment, and operational safeguards.
-8. Update status and this handoff after meaningful milestones.
+4. Add narrowly scoped tool calling with application authorization and explicit confirmation.
+5. Add evaluation, deployment, and operational safeguards.
+6. Add Maven Wrapper and complete production-readiness checks.
+7. Update status and this handoff after meaningful milestones.
 
 ## Local-only tasks
 When the user has PC access, run one consolidated verification pass:
@@ -45,7 +45,7 @@ When the user has PC access, run one consolidated verification pass:
 4. Run `mvn -f backend/pom.xml spring-boot:run` and confirm Flyway migrations and PgVectorStore initialization complete.
 5. In a second terminal, run `cd frontend && npm install && npm run dev`, then open `http://localhost:5173`.
 6. Register an organization, log in, upload a small text-based PDF, confirm status `INDEXED`, then ask a question whose answer is in that PDF and verify citation filename/page.
-7. Confirm an unauthenticated chat request is rejected and a user from another organization cannot retrieve the document.
+7. Confirm an unauthenticated chat request is rejected, another organization cannot retrieve a document, and another user cannot access a private conversation.
 
 Record OS and Java/Maven/Docker versions and pass/fail outcomes. Never ask for a secret to be pasted into chat.
 
