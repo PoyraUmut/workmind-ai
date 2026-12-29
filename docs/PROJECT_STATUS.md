@@ -17,7 +17,7 @@ Last updated: 2026-12-29
 - [x] Frontend CI run 14 passed TypeScript checks and the Vite production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`.
 - [x] Container CI run 9 passed Compose validation, image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit `954b70886b33601039f2322a9c8f7fdc305cf660`.
 - [x] RAG evaluation starter cases and evaluation rubric documented. These are fixtures, not measured live-model results.
-- [x] OpenAPI/Swagger UI dependency added for Spring Boot 3.5 compatibility; documentation routes are permitted by the stateless security filter chain. This change is awaiting CI verification.
+- [x] OpenAPI/Swagger UI dependency 2.10.3 added for Spring Boot 3.5 compatibility; documentation routes are permitted by the stateless security filter chain. Backend CI run 92 passed all 14 tests (0 failures, 0 skips); Container CI run 11 passed full Compose startup and HTTP smoke checks on commit `39af051803adfd5cf6517659ffe05bffe855e5d9`.
 
 ## Runtime verification still required
 
@@ -25,7 +25,7 @@ Last updated: 2026-12-29
 - [ ] Live OpenAI chat and embedding calls.
 - [ ] Browser verification of PDF upload → indexing → cited answer.
 - [ ] Browser verification of leave draft → explicit confirmation → submitted request.
-- [ ] Verify Swagger UI and generated OpenAPI schema against the running application.
+- [ ] Verify Swagger UI and generated OpenAPI schema against the user's local running application.
 
 CI validates automated tests and container startup in GitHub Actions. It does not prove live provider calls or the user's local/browser workflow.
 
@@ -40,4 +40,4 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Current milestone
 
-Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Docker Compose has passed a GitHub Actions smoke test. API documentation has just been added and is awaiting CI verification. Live OpenAI behavior and user-local runtime behavior remain unverified.
+Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Docker Compose has passed a GitHub Actions smoke test. API documentation has been added; Backend CI run 92 and Container CI run 11 passed. Live OpenAI behavior and user-local runtime behavior remain unverified.
