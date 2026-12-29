@@ -9,7 +9,7 @@
 
 Repository documentation is authoritative. Do not rely on chat history where it conflicts with repository state.
 
-## Current state — 2026-12-29
+## Current state — 2026-12-30
 - Repository: PoyraUmut/workmind-ai, default branch main.
 - Backend: Java 21, Spring Boot 3.5.6, Spring AI 1.1.8, PostgreSQL 17 + pgvector.
 - Implemented: organization registration/login, BCrypt password hashes, short-lived HS256 JWTs, Owner/Admin PDF upload, page-aware PDF extraction, chunking, PostgreSQL/Flyway persistence, OpenAI embeddings, pgvector retrieval, organization-scoped RAG, and source citations.
@@ -25,20 +25,20 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - RAG evaluation fixture/rubric exists; no live-model benchmark has been run.
 - OpenAPI/Swagger UI dependency 2.10.3 has been added for the Spring Boot 3.5 line. Swagger/OpenAPI routes are permitted in SecurityConfiguration. Backend CI run 92 passed all 14 tests (0 failures, 0 skips), and Container CI run 11 passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit 39af051803adfd5cf6517659ffe05bffe855e5d9.
 - DocumentIngestionServiceTest now generates a real one-page PDF with PDFBox and verifies extracted page text is handed to relational persistence and the embedding index adapter. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit 42d6d09abd1974a0a62224ce6615ff28f1344885. The embedding adapter itself is mocked in this unit test; live OpenAI/pgvector integration remains unverified.
+- Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and `backend/.mvn/wrapper/maven-wrapper.properties`, pinned to Maven 3.9.16. GitHub Actions executed the wrapper and passed all 16 backend tests (0 failures, 0 skips) in run 52615519475. The one-time bootstrap workflow removed itself after committing the generated files.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
-1. Verify the latest OpenAPI dependency/security change in Backend CI. If it fails, inspect the exact job logs and fix it.
-2. Add Maven Wrapper through the official Maven Wrapper plugin/generation workflow. Do not commit a manually invented wrapper script or claim it was executed if it was not.
-3. Add a synthetic policy corpus and a live/opt-in evaluation runner with explicit maximum cases and cost safeguards; keep normal CI deterministic.
-4. Add full PDF-to-embedding integration coverage.
-5. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
+1. Update regular Backend CI to run `./mvnw -B -ntp test` from `backend/`, then verify the workflow.
+2. Add a small synthetic policy corpus and a live/opt-in evaluation runner with a strict two-question cap and explicit cost safeguards; keep normal CI deterministic.
+3. Add an opt-in end-to-end ingestion/retrieval integration test using PostgreSQL/pgvector and deterministic test embeddings; reserve real OpenAI calls for the explicitly enabled live evaluation.
+4. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
 
 ## Local-only verification
 When the user has PC access:
 1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. Never commit .env or ask the user to paste secrets into chat.
 2. Run docker compose up -d --build and open http://localhost:3000.
-3. Run backend tests using the Maven Wrapper once it has been generated.
+3. Run backend tests with `backend\\mvnw.cmd -f backend/pom.xml -B -ntp test` (Windows PowerShell), or `./backend/mvnw -f backend/pom.xml -B -ntp test` (macOS/Linux).
 4. Register an organization, upload a small text-based PDF, wait for INDEXED, ask a question answered by that PDF, and verify the filename/page citation.
 5. Ask the assistant to prepare a leave request with dates and reason. Verify no leave request is submitted before clicking Confirm; then verify one SUBMITTED request exists and repeated confirmation creates no duplicate.
 6. Verify a second user cannot access the first user's conversation or pending leave draft; verify unauthenticated API requests are rejected.
