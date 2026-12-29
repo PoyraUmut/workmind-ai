@@ -68,17 +68,16 @@ public class ConversationRepository {
     }
 
     public List<ContextMessage> findRecentContext(UUID conversationId, int limit) {
-        return jdbcTemplate.query("""
+        List<ContextMessage> messages = jdbcTemplate.query("""
                 SELECT role, content
                 FROM conversation_messages
                 WHERE conversation_id = ?
                 ORDER BY created_at DESC, id DESC
                 LIMIT ?
                 """, (rs, row) -> new ContextMessage(rs.getString("role"), rs.getString("content")),
-                conversationId, Math.max(1, Math.min(limit, 20)))
-                .stream()
-                .sorted(java.util.Comparator.comparing(ContextMessage::role).thenComparing(ContextMessage::content))
-                .toList();
+                conversationId, Math.max(1, Math.min(limit, 20)));
+        java.util.Collections.reverse(messages);
+        return messages;
     }
 
     public List<ConversationSummary> findAll(UUID organizationId, UUID userId) {
