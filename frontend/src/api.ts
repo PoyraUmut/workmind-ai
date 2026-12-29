@@ -50,7 +50,7 @@ interface ApiError {
 async function request<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
   const headers = new Headers(options.headers);
   if (token) {
-    headers.set("Authorization", \`Bearer \${token}\`);
+    headers.set("Authorization", "Bearer " + token);
   }
   if (options.body && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
@@ -59,7 +59,7 @@ async function request<T>(path: string, options: RequestInit = {}, token?: strin
   const response = await fetch(path, { ...options, headers });
   if (!response.ok) {
     const error = await response.json().catch(() => ({} as ApiError)) as ApiError;
-    throw new Error(error.message ?? \`Request failed with status \${response.status}\`);
+    throw new Error(error.message ?? "Request failed with status " + response.status);
   }
   return response.json() as Promise<T>;
 }
@@ -88,7 +88,7 @@ export function listConversations(token: string) {
 }
 
 export function getConversationMessages(conversationId: string, token: string) {
-  return request<ConversationMessage[]>(\`/api/v1/conversations/\${conversationId}/messages\`, {}, token);
+  return request<ConversationMessage[]>("/api/v1/conversations/" + conversationId + "/messages", {}, token);
 }
 
 export function uploadDocument(file: File, token: string) {
