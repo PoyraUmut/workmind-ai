@@ -27,13 +27,14 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - DocumentIngestionServiceTest now generates a real one-page PDF with PDFBox and verifies extracted page text is handed to relational persistence and the embedding index adapter. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit 42d6d09abd1974a0a62224ce6615ff28f1344885. The embedding adapter itself is mocked in this unit test; live OpenAI/pgvector integration remains unverified.
 - Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and `backend/.mvn/wrapper/maven-wrapper.properties`, pinned to Maven 3.9.16. GitHub Actions executed the wrapper and passed all 16 backend tests (0 failures, 0 skips) in run 52615519475. The one-time bootstrap workflow removed itself after committing the generated files.
 - Added `backend/src/test/resources/evaluation/synthetic-policy-corpus.txt` and `LiveRagEvaluationTest`. It is gated by `WORKMIND_LIVE_EVAL=true`, uses one generated one-page synthetic PDF, makes two fixed chat requests, caps chat output at 300 tokens, and requires Docker plus `OPENAI_API_KEY`. It tests a cited answer, embedded prompt-injection resistance, and abstention. It has not been run with a real API key.
-- Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`. First wrapper-based run 52615989415 passed: 17 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
+- Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`. Backend CI run 102 (52616898520) passed 18 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
+- `PgVectorIngestionIntegrationTest` uses a deterministic test EmbeddingModel with PostgreSQL/pgvector Testcontainers. It verifies two synthetic PDF uploads, persisted vector rows, retrieval, and organization filtering without OpenAI credentials. Backend CI run 102 passed.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
 1. When a safe local API key and Docker are available, run the opt-in synthetic RAG evaluation exactly as documented in `docs/EVALUATION.md`; record actual pass/fail and provider usage without storing secrets.
-2. Review whether deterministic pgvector integration coverage with test embeddings adds value beyond existing Testcontainers and the opt-in live evaluation.
-3. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
+2. Complete user-local Docker Compose and browser verification when the user has PC access.
+3. Keep the opt-in live evaluation and any public deployment behind explicit local credentials and production safeguards; do not request secrets in chat.
 
 ## Local-only verification
 When the user has PC access:
