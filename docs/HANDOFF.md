@@ -17,7 +17,7 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - Conversation history is stored in PostgreSQL with normalized citations. A user can list and restore only their own conversations. Follow-up context is bounded to the last 10 messages and 8,000 characters.
 - Read-only AI tool: listIndexedCompanyDocuments. It receives the organization ID from verified JWT context; the model cannot choose a tenant.
 - Write-workflow tool: prepareLeaveRequest. It creates a pending draft with a 10-minute expiry and never submits it. The signed-in user must explicitly confirm via POST /api/v1/leave-requests/{id}/confirm. Cancel is available. Repeated identical draft preparation in one conversation reuses the active draft. Confirmation is ownership-checked, transactional, and idempotent.
-- Leave requests are stored as SUBMITTED after confirmation; manager approval/rejection and notifications are not implemented.
+- Leave requests are stored as SUBMITTED after confirmation. Manager approval/rejection and notifications are intentionally out of scope for this focused AI portfolio demo.
 - Flyway migrations are V1–V6. PostgreSQL 17 Testcontainers CI covers migrations, pgvector initialization, document persistence, conversation history/citations, user isolation, and leave confirmation.
 - Backend CI run 90 passed all 14 tests (0 failures, 0 skips) on commit 954b70886b33601039f2322a9c8f7fdc305cf660.
 - Frontend CI run 14 passed TypeScript checks and Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
@@ -29,6 +29,7 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - Added `backend/src/test/resources/evaluation/synthetic-policy-corpus.txt` and `LiveRagEvaluationTest`. It is gated by `WORKMIND_LIVE_EVAL=true`, uses one generated one-page synthetic PDF, makes two fixed chat requests, caps chat output at 300 tokens, and requires Docker plus `OPENAI_API_KEY`. It tests a cited answer, embedded prompt-injection resistance, and abstention. It has not been run with a real API key.
 - Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`. Backend CI run 102 (52616898520) passed 18 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
 - `PgVectorIngestionIntegrationTest` uses a deterministic test EmbeddingModel with PostgreSQL/pgvector Testcontainers. It verifies two synthetic PDF uploads, persisted vector rows, retrieval, and organization filtering without OpenAI credentials. Backend CI run 102 passed.
+- Container CI run 20 passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP response on commit 4a58cee0b6b6dd1c82cd145514566d84d42ffdaa.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
