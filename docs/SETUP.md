@@ -9,7 +9,7 @@ Commands below describe the intended workflow. They are not marked as executed u
 - LLM provider API key for live model calls
 
 ## Environment
-Copy `.env.example` to `.env` and replace placeholder values. Never commit the real file or paste API keys into chat.
+Copy `.env.example` to `.env` and replace placeholder values. Spring Boot imports this file as optional properties, and Docker Compose also reads it. Never commit the real file or paste API keys into chat.
 
 Important variables:
 - `OPENAI_API_KEY`: required for live OpenAI requests
@@ -41,7 +41,7 @@ mvn -f backend/pom.xml test
 mvn -f backend/pom.xml spring-boot:run
 ```
 
-The Maven Wrapper will be added so contributors can build without separately installing Maven.
+The Maven Wrapper remains to be added. CI currently uses Maven installed on the GitHub runner.
 
 ## Authentication
 
