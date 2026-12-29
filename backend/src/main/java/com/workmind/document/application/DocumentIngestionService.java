@@ -118,8 +118,8 @@ public class DocumentIngestionService {
                 && !contentType.equalsIgnoreCase("application/octet-stream")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only PDF files are supported.");
         }
-        try {
-            byte[] header = file.getInputStream().readNBytes(5);
+        try (var inputStream = file.getInputStream()) {
+            byte[] header = inputStream.readNBytes(5);
             if (header.length != 5 || header[0] != '%' || header[1] != 'P' || header[2] != 'D'
                     || header[3] != 'F' || header[4] != '-') {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only valid PDF files are supported.");
