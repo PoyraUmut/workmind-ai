@@ -86,3 +86,15 @@ Spring Boot Actuator exposes `/actuator/health`.
 
 ## Verification record
 No local command has been executed in the user's environment. Record OS and Java/Maven/Docker versions, commands, and pass/fail outcomes after validation.
+
+## Frontend
+
+From the repository root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. Vite proxies `/api` requests to the backend at `http://localhost:8080`. For a production bundle, run `npm run build`. The access token and chat history are currently held in browser memory only; refreshing the page signs the user out and clears the current chat.
