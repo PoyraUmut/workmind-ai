@@ -15,7 +15,23 @@ export interface Citation {
 }
 
 export interface ChatResponse {
+  conversationId: string;
   answer: string;
+  citations: Citation[];
+}
+
+export interface ConversationSummary {
+  id: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ConversationMessage {
+  id: string;
+  role: "USER" | "ASSISTANT";
+  content: string;
+  createdAt: string;
   citations: Citation[];
 }
 
@@ -34,7 +50,7 @@ interface ApiError {
 async function request<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
   const headers = new Headers(options.headers);
   if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
+    headers.set("Authorization", \`Bearer \${token}\`);
   }
   if (options.body && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
@@ -43,7 +59,7 @@ async function request<T>(path: string, options: RequestInit = {}, token?: strin
   const response = await fetch(path, { ...options, headers });
   if (!response.ok) {
     const error = await response.json().catch(() => ({} as ApiError)) as ApiError;
-    throw new Error(error.message ?? `Request failed with status ${response.status}`);
+    throw new Error(error.message ?? \`Request failed with status \${response.status}\`);
   }
   return response.json() as Promise<T>;
 }
@@ -67,6 +83,14 @@ export function login(input: { email: string; password: string }) {
   });
 }
 
+export function listConversations(token: string) {
+  return request<ConversationSummary[]>("/api/v1/conversations", {}, token);
+}
+
+export function getConversationMessages(conversationId: string, token: string) {
+  return request<ConversationMessage[]>(\`/api/v1/conversations/\${conversationId}/messages\`, {}, token);
+}
+
 export function uploadDocument(file: File, token: string) {
   const body = new FormData();
   body.append("file", file);
@@ -76,9 +100,9 @@ export function uploadDocument(file: File, token: string) {
   }, token);
 }
 
-export function askQuestion(message: string, token: string) {
+export function askQuestion(message: string, token: string, conversationId?: string) {
   return request<ChatResponse>("/api/v1/chat", {
     method: "POST",
-    body: JSON.stringify({ message })
+    body: JSON.stringify({ message, conversationId })
   }, token);
 }
