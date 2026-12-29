@@ -59,6 +59,7 @@ public class ChatService {
         }
 
         List<ChatResponse.Citation> citations = IntStream.range(0, sources.size())
+                .filter(index -> answer.contains("[S" + (index + 1) + "]"))
                 .mapToObj(index -> {
                     KnowledgeSource source = sources.get(index);
                     return new ChatResponse.Citation(
