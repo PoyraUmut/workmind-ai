@@ -20,13 +20,13 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Leave requests are stored with status SUBMITTED; manager approval/rejection and notifications are not implemented.
 - Backend CI run 89 passed all 14 tests (0 failures, 0 skips) on commit c03dbe00cdd84ee20da03bf888206dc854b817cd. Tests include organization-filtered retrieval request construction and citation metadata mapping. Flyway V6 adds a partial unique index so repeated/concurrent identical draft preparations cannot create duplicate active drafts.
 - Frontend CI run 14 passed TypeScript checks and the Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
-- PostgreSQL Testcontainers CI verifies Flyway migrations through V5, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
+- PostgreSQL Testcontainers CI verifies Flyway migrations through V6, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
 - Backend and frontend Dockerfiles plus a full-stack Compose definition are present. Nginx proxies API requests to Spring Boot; PostgreSQL and local document storage use persistent volumes.
 - Container CI run 7 passed on commit df63082d5c28049610ae5669fe698ccabf989221: Compose configuration validated, both images built, all three services started, backend health and frontend response passed, and the stack was cleaned up. No user-local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
 
 ## Immediate next actions
 1. Add Maven Wrapper and use it consistently in CI and setup docs.
-2. Add evaluation fixtures for retrieval relevance, citation correctness, abstention, and prompt-injection resilience.
+2. Use the starter evaluation fixture and rubric in backend/src/test/resources/evaluation/rag-cases.json and docs/EVALUATION.md. Add a live/opt-in model runner only after creating a synthetic policy corpus; keep normal CI deterministic.
 3. Add finer document-level ACLs only if the product needs private documents within an organization.
 4. Decide whether manager approval/rejection is worth implementing for the portfolio; do not imply it already exists.
 5. Container images are local-run ready but not a production deployment. Add TLS/reverse-proxy, object storage, backups, monitoring, and deployment secrets before public hosting. Then run the consolidated local verification below.
