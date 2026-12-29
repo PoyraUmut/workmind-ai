@@ -28,19 +28,25 @@ public class DocumentIngestionService {
     private final DocumentStorage documentStorage;
     private final DocumentChunker chunker;
     private final long maxFileSize;
+    private final boolean uploadEnabled;
 
     public DocumentIngestionService(
             DocumentRepository documentRepository,
             DocumentStorage documentStorage,
             DocumentChunker chunker,
-            @Value("${workmind.documents.max-file-size:10485760}") long maxFileSize) {
+            @Value("${workmind.documents.max-file-size:10485760}") long maxFileSize,
+            @Value("${workmind.documents.upload-enabled:false}") boolean uploadEnabled) {
         this.documentRepository = documentRepository;
         this.documentStorage = documentStorage;
         this.chunker = chunker;
         this.maxFileSize = maxFileSize;
+        this.uploadEnabled = uploadEnabled;
     }
 
     public DocumentUploadResponse ingest(MultipartFile file) {
+        if (!uploadEnabled) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Document upload is not enabled.");
+        }
         validate(file);
         UUID id = UUID.randomUUID();
         String filename = sanitizeFilename(file.getOriginalFilename());
