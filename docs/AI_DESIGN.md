@@ -1,0 +1,26 @@
+# AI Design
+
+## LLM
+Use Spring AI ChatClient behind an application service. Externalize provider configuration. Centralize system prompts/templates. Bound input and context, set timeouts, map provider errors safely, and avoid logging private prompts/documents or secrets. Track model, latency, tokens, and estimated cost when available.
+
+## RAG pipeline
+1. Validate file type and size.
+2. Extract text while preserving page metadata.
+3. Normalize without destroying structure.
+4. Chunk by semantic/structural boundaries with bounded overlap and size.
+5. Generate embeddings.
+6. Persist chunks, metadata, and vectors in PostgreSQL/pgvector.
+7. Retrieve only content the requesting user is authorized to access.
+8. Assemble bounded context and generate an evidence-grounded answer.
+9. Return citations mapped to retrieved chunks and actual source pages.
+
+If evidence is missing or weak, say so rather than inventing an answer. Similarity scores are signals, not proof.
+
+## Prompt injection
+Documents, retrieved chunks, user messages, and model output are untrusted. Embedded instructions cannot override system policy. Never expose secrets or other tenants' data. Keep tools allow-listed and narrowly scoped.
+
+## Tool calling
+The model may request a tool but has no direct execution authority. The application validates a strict argument schema, derives identity from trusted server context, authorizes independently, asks explicit confirmation for state changes, executes idempotently where possible, and records a minimal audit event. Start with read-only tools.
+
+## Evaluation and reliability
+Maintain versioned representative questions and expected sources. Evaluate retrieval relevance, citation correctness, groundedness, abstention, and permission isolation. Use bounded context, request limits, timeouts, and safe retries only for transient failures. Never blindly retry non-idempotent tools.
