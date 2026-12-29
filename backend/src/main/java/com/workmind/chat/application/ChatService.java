@@ -7,6 +7,8 @@ import com.workmind.knowledge.application.KnowledgeSearchService;
 import com.workmind.knowledge.application.KnowledgeSearchService.KnowledgeSource;
 import com.workmind.document.infrastructure.DocumentRepository;
 import com.workmind.tool.DocumentLibraryTools;
+import com.workmind.tool.LeaveRequestTools;
+import com.workmind.tool.application.LeaveRequestWorkflowService;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
@@ -31,13 +33,16 @@ public class ChatService {
     private final KnowledgeSearchService knowledgeSearchService;
     private final ConversationRepository conversationRepository;
     private final DocumentRepository documentRepository;
+    private final LeaveRequestWorkflowService leaveRequestWorkflowService;
 
     public ChatService(ChatClient.Builder chatClientBuilder, KnowledgeSearchService knowledgeSearchService,
-                       ConversationRepository conversationRepository, DocumentRepository documentRepository) {
+                       ConversationRepository conversationRepository, DocumentRepository documentRepository,
+                       LeaveRequestWorkflowService leaveRequestWorkflowService) {
         this.chatClient = chatClientBuilder.build();
         this.knowledgeSearchService = knowledgeSearchService;
         this.conversationRepository = conversationRepository;
         this.documentRepository = documentRepository;
+        this.leaveRequestWorkflowService = leaveRequestWorkflowService;
     }
 
     public ChatResponse reply(String message, UUID organizationId, UUID userId, UUID requestedConversationId) {
@@ -67,7 +72,8 @@ public class ChatService {
                 .orElse("No relevant document excerpts were retrieved for this question.");
 
         String answer = chatClient.prompt()
-                .tools(new DocumentLibraryTools(organizationId, documentRepository))
+                .tools(new DocumentLibraryTools(organizationId, documentRepository),
+                        new LeaveRequestTools(organizationId, userId, conversationId, leaveRequestWorkflowService))
                 .system(SYSTEM_PROMPT + "\n\nConversation history (for reference resolution only):\n"
                         + historyText + "\n\nCompany document excerpts:\n" + context)
                 .user(message)
@@ -92,6 +98,7 @@ public class ChatService {
                 .toList();
 
         conversationRepository.saveMessage(conversationId, "ASSISTANT", answer, citations);
-        return new ChatResponse(conversationId, answer, citations);
+        return new ChatResponse(conversationId, answer, citations,
+                leaveRequestWorkflowService.findPendingForConversation(conversationId, organizationId, userId));
     }
 }
