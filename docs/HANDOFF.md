@@ -22,7 +22,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Frontend CI run 14 passed TypeScript checks and the Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
 - PostgreSQL Testcontainers CI verifies Flyway migrations through V5, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
 - Backend and frontend Dockerfiles plus a full-stack Compose definition are present. Nginx proxies API requests to Spring Boot; PostgreSQL and local document storage use persistent volumes.
-- Container CI run 3 successfully validated Compose configuration and built both images. Container CI run 7 additionally starts the full stack and checks backend health plus the frontend response. No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
+- Container CI run 7 passed on commit df63082d5c28049610ae5669fe698ccabf989221: Compose configuration validated, both images built, all three services started, backend health and frontend response passed, and the stack was cleaned up. No user-local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
 
 ## Immediate next actions
 1. Add Maven Wrapper and use it consistently in CI and setup docs.
