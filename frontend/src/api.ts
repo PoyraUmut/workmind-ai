@@ -14,10 +14,30 @@ export interface Citation {
   pageNumber: number;
 }
 
+export interface PendingLeaveRequest {
+  id: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+  expiresAt: string;
+  status: string;
+  leaveRequestId: string | null;
+}
+
+export interface LeaveRequestResponse {
+  id: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+  status: string;
+  createdAt: string;
+}
+
 export interface ChatResponse {
   conversationId: string;
   answer: string;
   citations: Citation[];
+  pendingActions: PendingLeaveRequest[];
 }
 
 export interface ConversationSummary {
@@ -89,6 +109,18 @@ export function listConversations(token: string) {
 
 export function getConversationMessages(conversationId: string, token: string) {
   return request<ConversationMessage[]>("/api/v1/conversations/" + conversationId + "/messages", {}, token);
+}
+
+export function getPendingLeaveRequests(token: string) {
+  return request<PendingLeaveRequest[]>("/api/v1/leave-requests/pending", {}, token);
+}
+
+export function confirmLeaveRequest(id: string, token: string) {
+  return request<LeaveRequestResponse>("/api/v1/leave-requests/" + id + "/confirm", { method: "POST" }, token);
+}
+
+export function cancelLeaveRequest(id: string, token: string) {
+  return request<void>("/api/v1/leave-requests/" + id + "/cancel", { method: "POST" }, token);
 }
 
 export function uploadDocument(file: File, token: string) {
