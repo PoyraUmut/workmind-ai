@@ -8,9 +8,9 @@ Use Spring AI ChatClient behind an application service. Externalize provider con
 2. Extract text while preserving page metadata.
 3. Normalize without destroying structure.
 4. Chunk by semantic/structural boundaries with bounded overlap and size.
-5. Generate embeddings.
-6. Persist chunks, metadata, and vectors in PostgreSQL/pgvector.
-7. Retrieve only content the requesting user is authorized to access.
+5. Generate embeddings with OpenAI `text-embedding-3-small`.
+6. Persist relational chunk metadata and vectors in PostgreSQL/pgvector; vector metadata includes document ID, filename, page number, and chunk index.
+7. Authorize the requesting user against the document before vector search; the current internal search method scopes to a document ID but does not authenticate callers.
 8. Assemble bounded context and generate an evidence-grounded answer.
 9. Return citations mapped to retrieved chunks and actual source pages.
 
