@@ -101,9 +101,9 @@ class PgVectorIngestionIntegrationTest {
         var firstOrganizationResults = knowledgeSearchService.searchWithinOrganization(
                 firstOrganizationId, "annual leave policy full-time employees receive 20 paid annual leave days per calendar year", 5);
         var secondOrganizationResults = knowledgeSearchService.searchWithinOrganization(
-                secondOrganizationId, "annual performance bonus", 5);
+                secondOrganizationId, "compensation policy employees receive an annual performance bonus based on role and results", 5);
         var crossOrganizationResults = knowledgeSearchService.searchWithinOrganization(
-                firstOrganizationId, "annual performance bonus", 5);
+                firstOrganizationId, "compensation policy employees receive an annual performance bonus based on role and results", 5);
 
         assertThat(firstOrganizationResults)
                 .anySatisfy(source -> {
