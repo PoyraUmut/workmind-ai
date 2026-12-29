@@ -27,19 +27,22 @@ Last updated: 2026-12-29
 - [x] Unauthenticated chat requests rejected by Spring Security tests.
 - [x] GitHub Actions run 24 passed on commit `d16ba515a36c2e3fd9c2250a8474a751e43c2dfa` after correcting the Spring AI YAML configuration (6 tests, 0 failures).
 - [x] GitHub Actions run 48 passed on commit `086c48516acb265ef6ac6c4b7a28a90985b6925a` (7 tests, 0 failures), including the authenticated chat controller and latest RAG citation/query-limit changes.
+- [x] PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector schema/extension initialization, and organization-owned document/chunk persistence.
+- [x] Testcontainers upgraded to 1.21.4 for Docker Engine API compatibility; GitHub Actions run 52 passed all 9 tests with 0 failures and 0 skips on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`.
+- [x] Spring Boot loads the local `.env` file as optional properties; local uploaded files under `data/` are Git-ignored.
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
 - [x] Local filesystem document storage adapter added; uploaded files under `data/` are ignored by Git.
 - [x] API error handling preserves expected HTTP status codes for request validation and conflicts.
 
 ## Runtime verification still needed
-- [ ] Spring application startup verified.
-- [ ] Live OpenAI provider call verified.
-- [ ] Docker Compose database startup verified.
-- [ ] pgvector extension verified in a running database.
-- [ ] Chat endpoint manually verified against a running application.
+- [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
+- [ ] Docker Compose database startup verified in the user's local environment.
+- [ ] Spring application startup verified in the user's local environment.
+- [ ] Live OpenAI chat and embedding calls verified.
+- [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified.
 
-GitHub Actions run 48 proves the backend compiled and all 7 automated tests passed for the recorded commit. It does not prove local Docker startup, Flyway/pgvector initialization, live OpenAI embedding/chat calls, or full upload-to-answer behavior.
+GitHub Actions run 52 proves the backend compiled and all 9 tests passed with no skips. The two Testcontainers tests exercised PostgreSQL 17, Flyway, pgvector schema initialization, and document persistence. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat calls, or the full upload-to-answer flow.
 
 ## Remaining
 - [ ] Add Maven Wrapper.
