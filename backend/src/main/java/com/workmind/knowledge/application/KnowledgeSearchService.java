@@ -26,6 +26,7 @@ public class KnowledgeSearchService {
         return vectorStore.similaritySearch(SearchRequest.builder()
                         .query(query)
                         .topK(resultLimit)
+                        .similarityThreshold(0.65)
                         .filterExpression(filter)
                         .build())
                 .stream()
