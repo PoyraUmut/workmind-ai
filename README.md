@@ -18,7 +18,7 @@ Java 21, Spring Boot 3.5.6, Spring AI 1.1.8, PostgreSQL 17 + pgvector, React, Do
 
 ## Documentation
 - [Status](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md)
-- [AI design](docs/AI_DESIGN.md) · [Development rules](docs/DEVELOPMENT_GUIDELINES.md)
+- [AI design](docs/AI_DESIGN.md) · [Evaluation](docs/EVALUATION.md) · [Development rules](docs/DEVELOPMENT_GUIDELINES.md)
 - [Setup](docs/SETUP.md) · [Decisions](docs/DECISIONS.md) · [Agent handoff](docs/HANDOFF.md)
 
 ## Current implementation state
