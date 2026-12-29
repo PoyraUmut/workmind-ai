@@ -30,6 +30,9 @@ Last updated: 2026-12-29
 - [x] PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector schema/extension initialization, and organization-owned document/chunk persistence.
 - [x] Testcontainers upgraded to 1.21.4 for Docker Engine API compatibility; GitHub Actions run 52 passed all 9 tests with 0 failures and 0 skips on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`.
 - [x] Spring Boot loads the local `.env` file as optional properties; local uploaded files under `data/` are Git-ignored.
+- [x] React + TypeScript workspace UI added for registration/login, PDF upload, cited chat, and sign-out.
+- [x] Vite development proxy routes `/api` to the Spring Boot backend.
+- [x] Frontend production build passed GitHub Actions Frontend CI run 3 on commit `a5c4bd1332ab6121ab4c98ebdca81976d9a8e2a7`.
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
 - [x] Local filesystem document storage adapter added; uploaded files under `data/` are ignored by Git.
@@ -40,7 +43,8 @@ Last updated: 2026-12-29
 - [ ] Docker Compose database startup verified in the user's local environment.
 - [ ] Spring application startup verified in the user's local environment.
 - [ ] Live OpenAI chat and embedding calls verified.
-- [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified.
+- [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified from the browser.
+- [ ] Frontend/backend browser flow manually verified locally.
 
 GitHub Actions run 52 proves the backend compiled and all 9 tests passed with no skips. The two Testcontainers tests exercised PostgreSQL 17, Flyway, pgvector schema initialization, and document persistence. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat calls, or the full upload-to-answer flow.
 
@@ -51,7 +55,7 @@ GitHub Actions run 52 proves the backend compiled and all 9 tests passed with no
 - [ ] Add integration tests for PostgreSQL migrations, pgvector filters, and PDF-to-embedding ingestion.
 - [ ] Add auth hardening needed for production (email verification, password reset, rate limiting, refresh-token lifecycle).
 - [ ] Add controlled tool calling and confirmation.
-- [ ] Add conversation persistence and React UI.
+- [ ] Add conversation persistence and restore chat history across sessions.
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
