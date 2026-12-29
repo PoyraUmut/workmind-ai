@@ -19,12 +19,13 @@ public class DocumentEmbeddingService {
         this.vectorStore = vectorStore;
     }
 
-    public void index(UUID documentId, String filename, List<ChunkRecord> chunks) {
+    public void index(UUID documentId, UUID organizationId, String filename, List<ChunkRecord> chunks) {
         List<Document> documents = IntStream.range(0, chunks.size())
                 .mapToObj(index -> {
                     ChunkRecord chunk = chunks.get(index);
                     Map<String, Object> metadata = Map.of(
                             "document_id", documentId.toString(),
+                            "organization_id", organizationId.toString(),
                             "filename", filename,
                             "page_number", chunk.pageNumber(),
                             "chunk_index", index
