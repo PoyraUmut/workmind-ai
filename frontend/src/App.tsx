@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { askQuestion, login, register, uploadDocument } from "./api";
-import type { AuthResponse, ChatResponse, DocumentUploadResponse } from "./api";
+import { askQuestion, getConversationMessages, listConversations, login, register, uploadDocument } from "./api";
+import type { AuthResponse, ChatResponse, ConversationSummary, DocumentUploadResponse } from "./api";
 
 type AuthMode = "login" | "register";
 type Message = {
@@ -25,6 +25,9 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
+  const [conversations, setConversations] = useState<ConversationSummary[]>([]);
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
+  const [historyBusy, setHistoryBusy] = useState(false);
   const [uploadedDocument, setUploadedDocument] = useState<DocumentUploadResponse | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -40,6 +43,8 @@ export default function App() {
       setSession(result);
       setPassword("");
       setMessages([]);
+      setActiveConversationId(null);
+      setConversations(await listConversations(result.accessToken));
       setNotice("You're signed in. Upload a company PDF or ask a question.");
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "Authentication failed.");
@@ -82,13 +87,15 @@ export default function App() {
     setError("");
     setChatBusy(true);
     try {
-      const result = await askQuestion(message, session.accessToken);
+      const result = await askQuestion(message, session.accessToken, activeConversationId ?? undefined);
+      setActiveConversationId(result.conversationId);
       setMessages(current => [...current, {
         id: Date.now() + 1,
         role: "assistant",
         text: result.answer,
         citations: result.citations
       }]);
+      setConversations(await listConversations(session.accessToken));
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "The question could not be answered.");
     } finally {
@@ -96,9 +103,38 @@ export default function App() {
     }
   }
 
+  async function openConversation(conversationId: string) {
+    if (!session) return;
+    setHistoryBusy(true);
+    setError("");
+    try {
+      const history = await getConversationMessages(conversationId, session.accessToken);
+      setActiveConversationId(conversationId);
+      setMessages(history.map(item => ({
+        id: item.id,
+        role: item.role === "USER" ? "user" : "assistant",
+        text: item.content,
+        citations: item.citations
+      })));
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : "Conversation history could not be loaded.");
+    } finally {
+      setHistoryBusy(false);
+    }
+  }
+
+  function startNewConversation() {
+    setActiveConversationId(null);
+    setMessages([]);
+    setQuestion("");
+    setError("");
+  }
+
   function signOut() {
     setSession(null);
     setMessages([]);
+    setConversations([]);
+    setActiveConversationId(null);
     setUploadedDocument(null);
     setQuestion("");
     setNotice("");
@@ -212,6 +248,11 @@ export default function App() {
             <h1>Knowledge assistant</h1>
           </div>
           <div className="topbar-actions">
+            <select className="history-select" value={activeConversationId ?? ""} onChange={event => event.target.value && openConversation(event.target.value)} disabled={historyBusy || conversations.length === 0}>
+              <option value="">{historyBusy ? "Loading..." : "Recent conversations"}</option>
+              {conversations.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+            </select>
+            <button className="topbar-signout" onClick={startNewConversation}>New chat</button>
             <div className="topbar-status"><span className="online-dot" /> Workspace connected</div>
             <button className="topbar-signout" onClick={signOut}>Sign out</button>
           </div>
