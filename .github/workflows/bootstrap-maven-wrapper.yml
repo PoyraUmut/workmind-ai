@@ -33,7 +33,6 @@ jobs:
         working-directory: backend
         run: |
           mvn -B -ntp org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dtype=only-script -Dmaven=3.9.16
-          mvn -B -ntp org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:lockdown
 
       - name: Verify wrapper and backend tests
         working-directory: backend
