@@ -9,7 +9,7 @@ Employees ask questions about approved company documents. The system retrieves r
 - PDF ingestion, page-aware chunking, OpenAI embeddings, and PostgreSQL/pgvector indexing
 - Organization-aware retrieval and grounded answers with source citations
 - Controlled tool calling with validation, authorization, and confirmation
-- Conversation history, React interface, tests, and Docker-based setup
+- Conversation history, controlled tools, evaluation, and deployment safeguards
 
 Only features marked implemented in [project status](docs/PROJECT_STATUS.md) are implemented. Automated CI verification and local runtime verification are reported separately.
 
