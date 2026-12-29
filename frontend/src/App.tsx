@@ -211,7 +211,10 @@ export default function App() {
             <div className="breadcrumb">Workspace <span>/</span> Knowledge assistant</div>
             <h1>Knowledge assistant</h1>
           </div>
-          <div className="topbar-status"><span className="online-dot" /> Workspace connected</div>
+          <div className="topbar-actions">
+            <div className="topbar-status"><span className="online-dot" /> Workspace connected</div>
+            <button className="topbar-signout" onClick={signOut}>Sign out</button>
+          </div>
         </header>
 
         <div className="content-grid">
