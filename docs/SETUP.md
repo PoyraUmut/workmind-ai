@@ -4,8 +4,8 @@ Commands below describe the intended workflow. They are not marked as executed u
 
 ## Prerequisites
 - Java 21 JDK
-- Maven 3.9+
 - Docker with Compose
+- Maven 3.9+ is needed only until the Maven Wrapper is added; the wrapper is the intended project-wide entry point.
 - LLM provider API key for live model calls
 
 ## Environment
@@ -60,7 +60,15 @@ mvn -f backend/pom.xml test
 mvn -f backend/pom.xml spring-boot:run
 ```
 
-The Maven Wrapper remains to be added. CI currently uses Maven installed on the GitHub runner.
+The Maven Wrapper is still pending. Until it is generated, use an installed Maven 3.9+ distribution. CI currently uses Maven installed on the GitHub runner.
+
+## API documentation
+
+The backend includes springdoc-openapi 2.10.3, compatible with the Spring Boot 3.5 line. When the backend is running, open:
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI JSON: http://localhost:8080/v3/api-docs
+
+The documentation endpoints are currently unauthenticated to make local exploration straightforward. Before public production deployment, disable or protect these endpoints if the API surface should not be public. Swagger UI does not bypass API authentication; protected API operations still require a valid Bearer JWT.
 
 ## Authentication
 
