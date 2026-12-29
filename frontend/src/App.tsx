@@ -27,7 +27,9 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
-  const [historyBusy, setHistoryBusy] = useState(false);\n  const [pendingLeaveRequests, setPendingLeaveRequests] = useState<PendingLeaveRequest[]>([]);\n  const [pendingActionBusyId, setPendingActionBusyId] = useState<string | null>(null);
+  const [historyBusy, setHistoryBusy] = useState(false);
+  const [pendingLeaveRequests, setPendingLeaveRequests] = useState<PendingLeaveRequest[]>([]);
+  const [pendingActionBusyId, setPendingActionBusyId] = useState<string | null>(null);
   const [uploadedDocument, setUploadedDocument] = useState<DocumentUploadResponse | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -44,7 +46,8 @@ export default function App() {
       setPassword("");
       setMessages([]);
       setActiveConversationId(null);
-      setConversations(await listConversations(result.accessToken));\n      setPendingLeaveRequests(await getPendingLeaveRequests(result.accessToken));
+      setConversations(await listConversations(result.accessToken));
+      setPendingLeaveRequests(await getPendingLeaveRequests(result.accessToken));
       setNotice("You're signed in. Upload a company PDF or ask a question.");
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "Authentication failed.");
@@ -95,7 +98,8 @@ export default function App() {
         text: result.answer,
         citations: result.citations
       }]);
-      setConversations(await listConversations(session.accessToken));\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));
+      setConversations(await listConversations(session.accessToken));
+      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "The question could not be answered.");
     } finally {
@@ -123,7 +127,36 @@ export default function App() {
     }
   }
 
-  async function confirmPendingLeave(id: string) {\n    if (!session || pendingActionBusyId) return;\n    setPendingActionBusyId(id);\n    setError("");\n    try {\n      await confirmLeaveRequest(id, session.accessToken);\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));\n      setNotice("Leave request submitted for manager review.");\n      setActiveConversationId(activeConversationId);\n    } catch (exception) {\n      setError(exception instanceof Error ? exception.message : "Leave request confirmation failed.");\n    } finally {\n      setPendingActionBusyId(null);\n    }\n  }\n\n  async function cancelPendingLeave(id: string) {\n    if (!session || pendingActionBusyId) return;\n    setPendingActionBusyId(id);\n    setError("");\n    try {\n      await cancelLeaveRequest(id, session.accessToken);\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));\n    } catch (exception) {\n      setError(exception instanceof Error ? exception.message : "Leave request cancellation failed.");\n    } finally {\n      setPendingActionBusyId(null);\n    }\n  }\n\n  function startNewConversation() {
+  async function confirmPendingLeave(id: string) {
+    if (!session || pendingActionBusyId) return;
+    setPendingActionBusyId(id);
+    setError("");
+    try {
+      await confirmLeaveRequest(id, session.accessToken);
+      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));
+      setNotice("Leave request submitted for manager review.");
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : "Leave request confirmation failed.");
+    } finally {
+      setPendingActionBusyId(null);
+    }
+  }
+
+  async function cancelPendingLeave(id: string) {
+    if (!session || pendingActionBusyId) return;
+    setPendingActionBusyId(id);
+    setError("");
+    try {
+      await cancelLeaveRequest(id, session.accessToken);
+      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : "Leave request cancellation failed.");
+    } finally {
+      setPendingActionBusyId(null);
+    }
+  }
+
+  function startNewConversation() {
     setActiveConversationId(null);
     setMessages([]);
     setQuestion("");
@@ -133,7 +166,8 @@ export default function App() {
   function signOut() {
     setSession(null);
     setMessages([]);
-    setConversations([]);\n    setPendingLeaveRequests([]);
+    setConversations([]);
+    setPendingLeaveRequests([]);
     setActiveConversationId(null);
     setUploadedDocument(null);
     setQuestion("");
