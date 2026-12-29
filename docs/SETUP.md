@@ -62,7 +62,7 @@ This is a portfolio-grade initial authentication slice, not a production identit
 
 The backend exposes `POST /api/v1/documents` as a multipart request with a `file` field. It accepts readable, text-based PDFs up to 10 MB and 200 pages, extracts text page by page, chunks the text with bounded overlap, and stores document metadata/chunks in PostgreSQL, then creates embeddings and indexes them in pgvector. Original files are stored under `DOCUMENT_STORAGE_LOCATION`. The upload response reports `INDEXED` or `EMBEDDING_FAILED`.
 
-Document upload is disabled by default because identity, tenant isolation, and document-level authorization are not implemented yet. For local-only development, set `DOCUMENT_UPLOAD_ENABLED=true`. Do not expose this endpoint on a public or production deployment until the identity and permission-aware retrieval milestone is complete. Scanned/image-only PDFs are not OCR-processed and will be rejected when no text can be extracted.
+Document upload is disabled by default as a safe initial deployment setting. For local verification, set `DOCUMENT_UPLOAD_ENABLED=true`. The endpoint requires a verified Owner/Admin JWT and stores the organization/uploader IDs; chat retrieval is filtered by the verified organization claim. Documents are currently shared across all authenticated users in that organization. Do not deploy publicly until runtime validation and a security review are complete. Scanned/image-only PDFs are not OCR-processed and will be rejected when no text can be extracted.
 
 The storage implementation is a local filesystem adapter for development. It is not a production object-storage solution.
 
