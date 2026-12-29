@@ -74,10 +74,18 @@ Request:
 {"message":"Hello"}
 ```
 
-Response:
+Response includes the conversation ID, answer, citations, and any pending actions requiring confirmation:
 ```json
-{"answer":"...","citations":[{"sourceId":"S1","documentId":"...","filename":"policy.pdf","pageNumber":2}]}
+{"conversationId":"...","answer":"...","citations":[],"pendingActions":[]}
 ```
+
+Pass conversationId in subsequent chat requests to continue the same conversation. List the signed-in user's conversations with GET /api/v1/conversations and load a conversation with GET /api/v1/conversations/{id}/messages. Both endpoints enforce organization and user ownership.
+
+## AI tools and leave confirmation
+
+The assistant can use a read-only document inventory tool for questions about available indexed PDFs. It can also prepare a leave request draft when the user explicitly provides start date, end date, and reason. Draft creation does not submit a request.
+
+Pending drafts are listed at GET /api/v1/leave-requests/pending. The signed-in user must explicitly call POST /api/v1/leave-requests/{id}/confirm (or use the UI Confirm button) to submit it. POST /api/v1/leave-requests/{id}/cancel cancels a draft. Drafts expire after 10 minutes. Confirmation is ownership-checked and idempotent. Submitted requests are stored with status SUBMITTED; manager approval/rejection is not implemented.
 
 Messages must be non-blank and at most 4,000 characters. Chat requires a Bearer JWT and searches only the authenticated organization’s indexed documents. Citations are returned only for source labels referenced by the generated answer.
 
