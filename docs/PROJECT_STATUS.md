@@ -18,6 +18,7 @@ Last updated: 2026-12-29
 - [x] Container CI run 9 passed Compose validation, image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit `954b70886b33601039f2322a9c8f7fdc305cf660`.
 - [x] RAG evaluation starter cases and evaluation rubric documented. These are fixtures, not measured live-model results.
 - [x] OpenAPI/Swagger UI dependency 2.10.3 added for Spring Boot 3.5 compatibility; documentation routes are permitted by the stateless security filter chain. Backend CI run 92 passed all 14 tests (0 failures, 0 skips); Container CI run 11 passed full Compose startup and HTTP smoke checks on commit `39af051803adfd5cf6517659ffe05bffe855e5d9`.
+- [x] Document ingestion unit tests now exercise PDFBox page-aware extraction, chunk persistence handoff, and embedding-index handoff with controlled dependencies. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit `42d6d09abd1974a0a62224ce6615ff28f1344885`.
 
 ## Runtime verification still required
 
@@ -33,7 +34,7 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 - [ ] Add Maven Wrapper using the official Maven Wrapper generation process; do not handcraft a substitute wrapper.
 - [ ] Add a live/opt-in model evaluation runner after creating a synthetic policy corpus and strict cost guardrails.
-- [ ] Add integration coverage for the complete PDF-to-embedding ingestion path.
+- [ ] Add an opt-in integration test for the complete PDF-to-real-embedding-to-pgvector retrieval path; current PDF ingestion unit tests mock the embedding adapter.
 - [ ] Decide whether manager approval/rejection is needed for the portfolio workflow; it is not implemented.
 - [ ] Add production deployment safeguards: managed object storage, TLS/reverse proxy, backups, monitoring, secret management, and production identity controls.
 - [ ] Add finer document-level visibility rules only if private documents within an organization become a real product requirement.
