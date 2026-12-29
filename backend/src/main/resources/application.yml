@@ -25,6 +25,7 @@ spring:
       chat:
         options:
           model: ${OPENAI_CHAT_MODEL:gpt-4.1-mini}
+          max-tokens: ${OPENAI_CHAT_MAX_TOKENS:800}
       embedding:
         options:
           model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
