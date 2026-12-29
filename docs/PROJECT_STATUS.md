@@ -48,6 +48,13 @@ Last updated: 2026-12-29
 - [x] Added a Spring AI `@Tool` read-only `listIndexedCompanyDocuments` capability, scoped to the verified organization ID and exposed only per chat request.
 - [x] Document inventory tool returns indexed document metadata only; it cannot read arbitrary tenant IDs or modify data.
 - [x] Backend CI run 72 passed all 11 tests (0 failures, 0 skips) on commit `89d6959d50a02d97818ef75ac0880370e846e0c4`, including the organization-scoped document inventory query.
+- [x] Spring AI exposes `prepareLeaveRequest` as a per-request tool; it creates a 10-minute draft only and cannot submit a leave request.
+- [x] Authenticated pending-leave APIs list, confirm, and cancel the signed-in user's own drafts.
+- [x] Confirmation verifies organization and user ownership, locks the pending row, creates the leave request transactionally, and is idempotent for repeated confirmation.
+- [x] Leave date/reason validation and confirmation-only submission are covered by PostgreSQL Testcontainers integration tests.
+- [x] Backend CI run 82 passed all 12 tests (0 failures, 0 skips) on commit `cf9e386e02abfc042923f529afb3b470d290af67`.
+- [x] React UI displays pending leave drafts and requires an explicit Confirm click before submission; users can cancel drafts.
+- [x] Frontend CI run 14 passed the TypeScript check and Vite production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`.
 
 ## Runtime verification still needed
 - [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
@@ -65,9 +72,9 @@ Backend CI run 67 proves the backend compiled and all 11 tests passed with no fa
 - [ ] Add finer document-level visibility/ACL rules beyond organization-wide knowledge access.
 - [ ] Add integration tests for PostgreSQL migrations, pgvector filters, and PDF-to-embedding ingestion.
 - [ ] Add auth hardening needed for production (email verification, password reset, rate limiting, refresh-token lifecycle).
-- [ ] Add controlled tool calling and confirmation.
+
 
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 8 — Persistent, user-owned conversation history and the first request-scoped read-only AI tool are implemented. Backend CI run 72 passed all 11 tests on commit `89d6959d50a02d97818ef75ac0880370e846e0c4`; Frontend CI run 8 passed the production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`. The tool lists indexed documents for the verified organization only. No write-capable tools are exposed yet. Local Compose/app startup and live OpenAI tool-call verification remain outstanding.
+Milestone 9 — Request-scoped read-only document inventory and confirmation-gated leave request workflow are implemented. The AI can prepare a leave draft, but only an authenticated user confirmation submits it. Backend CI run 82 passed all 12 tests on commit `cf9e386e02abfc042923f529afb3b470d290af67`; Frontend CI run 14 passed the production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`. Local Compose/app startup, live OpenAI tool-call behavior, and full browser confirmation flow remain outstanding.
