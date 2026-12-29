@@ -44,8 +44,29 @@ public class LeaveRequestWorkflowService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Leave reason must contain 3 to 500 characters.");
         }
 
-        UUID id = UUID.randomUUID();
         OffsetDateTime now = OffsetDateTime.now();
+        List<PendingLeaveRequestResponse> existing = jdbcTemplate.query("""
+                SELECT id, start_date, end_date, reason, expires_at, status, leave_request_id
+                FROM pending_leave_requests
+                WHERE organization_id = ? AND requested_by = ? AND conversation_id = ?
+                  AND start_date = ? AND end_date = ? AND reason = ?
+                  AND status = 'AWAITING_CONFIRMATION' AND expires_at > ?
+                ORDER BY created_at DESC
+                LIMIT 1
+                """, (rs, row) -> new PendingLeaveRequestResponse(
+                rs.getObject("id", UUID.class),
+                rs.getObject("start_date", LocalDate.class),
+                rs.getObject("end_date", LocalDate.class),
+                rs.getString("reason"),
+                rs.getObject("expires_at", OffsetDateTime.class),
+                rs.getString("status"),
+                rs.getObject("leave_request_id", UUID.class)
+        ), organizationId, userId, conversationId, startDate, endDate, reason, now);
+        if (!existing.isEmpty()) {
+            return existing.getFirst();
+        }
+
+        UUID id = UUID.randomUUID();
         OffsetDateTime expiresAt = now.plusMinutes(10);
         jdbcTemplate.update("""
                 INSERT INTO pending_leave_requests
