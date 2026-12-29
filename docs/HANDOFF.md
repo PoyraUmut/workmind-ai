@@ -23,7 +23,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector extension/vector_store initialization, and organization-owned document/chunk persistence.
 - Testcontainers is pinned to 1.21.4 to support current Docker API versions. GitHub Actions run 52 passed on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`; all 9 tests passed with 0 skips.
 - React + TypeScript UI is implemented for registration/login, PDF upload, cited chat, and persistent conversation history; Vite proxies API requests to the backend.
-- Frontend CI run 3 passed the production build on commit `a5c4bd1332ab6121ab4c98ebdca81976d9a8e2a7`.
+- Frontend CI run 8 passed the TypeScript check and production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`.
 - Conversation history is stored per user, with messages and citations. Backend CI run 67 passed all 11 tests, including Testcontainers coverage for conversation persistence and ownership isolation.
 - No local Docker Compose startup, browser flow, or live OpenAI chat/embedding call is verified.
 - No user-side action currently blocks further repository work.
