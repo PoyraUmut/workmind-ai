@@ -184,7 +184,11 @@ class DatabaseIntegrationTest {
         LocalDate end = start.plusDays(2);
         var draft = leaveRequestWorkflowService.prepare(
                 organizationId, ownerId, conversationId, start.toString(), end.toString(), "Family event");
+        var repeatedDraft = leaveRequestWorkflowService.prepare(
+                organizationId, ownerId, conversationId, start.toString(), end.toString(), "Family event");
 
+        assertThat(repeatedDraft.id()).isEqualTo(draft.id());
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM pending_leave_requests", Integer.class)).isEqualTo(1);
         assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM leave_requests", Integer.class)).isZero();
         assertThat(leaveRequestWorkflowService.findPending(organizationId, ownerId))
                 .extracting("id")
