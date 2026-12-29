@@ -35,8 +35,8 @@ Track:
 
 Run deterministic checks with:
 
-\`\`\`bash
+```bash
 mvn -f backend/pom.xml test
-\`\`\`
+```
 
 Live model evaluations are intentionally not part of normal CI because they require paid provider credentials and can be nondeterministic. When a synthetic corpus and API key are available, run a separately controlled evaluation, record model/version/configuration, and review failures manually. Never log full private document contents or secrets.
