@@ -12,7 +12,8 @@ Use Spring AI ChatClient behind an application service. Externalize provider con
 6. Persist relational chunk metadata and vectors in PostgreSQL/pgvector; vector metadata includes document ID, filename, page number, and chunk index.
 7. Derive organization identity from the verified JWT and filter vector retrieval by that organization before content reaches the model. The initial policy shares indexed knowledge within an organization; finer document-level ACLs remain future work.
 8. Assemble bounded context and generate an evidence-grounded answer.
-9. Return citations mapped to retrieved chunks and actual source pages. The chat response now includes source IDs, document IDs, filenames, and page numbers.
+9. Return citations mapped to retrieved chunks and actual source pages. The chat response includes source IDs, document IDs, filenames, and page numbers.
+10. Persist each conversation turn and its citations. Follow-up turns may use a bounded history window (10 messages, 8,000 characters) to resolve references; conversation text is untrusted and never substitutes for retrieved document evidence.
 
 If evidence is missing or weak, say so rather than inventing an answer. Similarity scores are signals, not proof.
 
@@ -23,4 +24,4 @@ Documents, retrieved chunks, user messages, and model output are untrusted. Embe
 The model may request a tool but has no direct execution authority. The application validates a strict argument schema, derives identity from trusted server context, authorizes independently, asks explicit confirmation for state changes, executes idempotently where possible, and records a minimal audit event. Start with read-only tools.
 
 ## Evaluation and reliability
-Maintain versioned representative questions and expected sources. Evaluate retrieval relevance, citation correctness, groundedness, abstention, and permission isolation. Use bounded context, request limits, timeouts, and safe retries only for transient failures. Never blindly retry non-idempotent tools.
+Maintain versioned representative questions and expected sources. Evaluate retrieval relevance, citation correctness, groundedness, abstention, and permission isolation. Use bounded context, request limits, timeouts, and safe retries only for transient failures. Conversation history is capped before it is added to prompts and retrieval queries. Never blindly retry non-idempotent tools.
