@@ -10,22 +10,23 @@
 Repository docs are authoritative. Do not rely on chat history where it conflicts with repository state.
 
 ## Current state — 2026-12-29
-- Repository: `PoyraUmut/workmind-ai`
-- Default branch: `main`
-- Initial project documentation established.
-- No runtime application code or behavior is verified.
-- No user-side action currently blocks repository work.
+- Repository: `PoyraUmut/workmind-ai`, default branch `main`.
+- Initial project documentation is present.
+- Backend Maven scaffold and initial LLM chat endpoint are authored.
+- Java 21 CI workflow is present.
+- Tests are authored but no Maven build/test or live model call has been executed. Do not report them as passing.
+- No user-side action currently blocks further repository work.
 
 ## Immediate next actions
-1. Verify official compatibility for Spring AI 1.x and Spring Boot 3.x.
-2. Pin versions and create backend Maven scaffold.
-3. Add health endpoint, configuration validation, consistent errors, and first chat vertical slice.
-4. Add deterministic tests and record checks actually executed.
-5. Add PostgreSQL/pgvector Compose and safe environment examples.
-6. Update status, roadmap, and this handoff after meaningful milestones.
+1. Add Maven Wrapper and validate the backend build.
+2. Review and correct any compile/test failures surfaced by CI.
+3. Add PostgreSQL/pgvector Compose environment.
+4. Complete the chat slice with startup and provider verification.
+5. Implement document ingestion, retrieval, citations, and permission enforcement in roadmap order.
+6. Update status and this handoff after meaningful milestones.
 
 ## Local-only tasks
-Do not block repository work if the user cannot access a PC. When local validation is needed, provide one consolidated checklist for prerequisites, env vars, Docker, startup, tests, and provider setup. Record those tasks here before asking the user.
+When local validation is necessary, provide one consolidated checklist for JDK/Maven, environment variables, startup, tests, and provider setup. Record those tasks here before asking the user. Never ask for a secret to be pasted into chat.
 
 ## Progress reporting
 Report evidence-based progress at meaningful milestones. Separate repository work from runtime behavior that still needs local verification.
