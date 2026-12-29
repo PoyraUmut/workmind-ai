@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { askQuestion, getConversationMessages, listConversations, login, register, uploadDocument } from "./api";
-import type { AuthResponse, ChatResponse, ConversationSummary, DocumentUploadResponse } from "./api";
+import { askQuestion, cancelLeaveRequest, confirmLeaveRequest, getConversationMessages, getPendingLeaveRequests, listConversations, login, register, uploadDocument } from "./api";
+import type { AuthResponse, ChatResponse, ConversationSummary, DocumentUploadResponse, PendingLeaveRequest } from "./api";
 
 type AuthMode = "login" | "register";
 type Message = {
@@ -27,7 +27,7 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
-  const [historyBusy, setHistoryBusy] = useState(false);
+  const [historyBusy, setHistoryBusy] = useState(false);\n  const [pendingLeaveRequests, setPendingLeaveRequests] = useState<PendingLeaveRequest[]>([]);\n  const [pendingActionBusyId, setPendingActionBusyId] = useState<string | null>(null);
   const [uploadedDocument, setUploadedDocument] = useState<DocumentUploadResponse | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -44,7 +44,7 @@ export default function App() {
       setPassword("");
       setMessages([]);
       setActiveConversationId(null);
-      setConversations(await listConversations(result.accessToken));
+      setConversations(await listConversations(result.accessToken));\n      setPendingLeaveRequests(await getPendingLeaveRequests(result.accessToken));
       setNotice("You're signed in. Upload a company PDF or ask a question.");
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "Authentication failed.");
@@ -95,7 +95,7 @@ export default function App() {
         text: result.answer,
         citations: result.citations
       }]);
-      setConversations(await listConversations(session.accessToken));
+      setConversations(await listConversations(session.accessToken));\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : "The question could not be answered.");
     } finally {
@@ -123,7 +123,7 @@ export default function App() {
     }
   }
 
-  function startNewConversation() {
+  async function confirmPendingLeave(id: string) {\n    if (!session || pendingActionBusyId) return;\n    setPendingActionBusyId(id);\n    setError("");\n    try {\n      const result = await confirmLeaveRequest(id, session.accessToken);\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));\n      setNotice("Leave request submitted for manager review.");\n      setActiveConversationId(activeConversationId);\n    } catch (exception) {\n      setError(exception instanceof Error ? exception.message : "Leave request confirmation failed.");\n    } finally {\n      setPendingActionBusyId(null);\n    }\n  }\n\n  async function cancelPendingLeave(id: string) {\n    if (!session || pendingActionBusyId) return;\n    setPendingActionBusyId(id);\n    setError("");\n    try {\n      await cancelLeaveRequest(id, session.accessToken);\n      setPendingLeaveRequests(await getPendingLeaveRequests(session.accessToken));\n    } catch (exception) {\n      setError(exception instanceof Error ? exception.message : "Leave request cancellation failed.");\n    } finally {\n      setPendingActionBusyId(null);\n    }\n  }\n\n  function startNewConversation() {
     setActiveConversationId(null);
     setMessages([]);
     setQuestion("");
@@ -133,7 +133,7 @@ export default function App() {
   function signOut() {
     setSession(null);
     setMessages([]);
-    setConversations([]);
+    setConversations([]);\n    setPendingLeaveRequests([]);
     setActiveConversationId(null);
     setUploadedDocument(null);
     setQuestion("");
@@ -305,6 +305,28 @@ export default function App() {
                     </article>
                   ))}
                   {chatBusy && <div className="thinking"><span className="thinking-dots"><i /><i /><i /></span> Searching documents and preparing an answer...</div>}
+                </div>
+              )}
+              {pendingLeaveRequests.length > 0 && (
+                <div className="pending-actions">
+                  <div className="pending-actions-heading">Awaiting your confirmation</div>
+                  {pendingLeaveRequests.map(item => (
+                    <div className="pending-action-card" key={item.id}>
+                      <div className="pending-action-icon">✓</div>
+                      <div className="pending-action-copy">
+                        <strong>Leave request draft</strong>
+                        <span>{item.startDate} to {item.endDate}</span>
+                        <p>{item.reason}</p>
+                        <small>Expires {new Date(item.expiresAt).toLocaleString()}</small>
+                      </div>
+                      <div className="pending-action-buttons">
+                        <button type="button" className="confirm-action-button" disabled={pendingActionBusyId !== null} onClick={() => confirmPendingLeave(item.id)}>
+                          {pendingActionBusyId === item.id ? "Working..." : "Confirm"}
+                        </button>
+                        <button type="button" className="cancel-action-button" disabled={pendingActionBusyId !== null} onClick={() => cancelPendingLeave(item.id)}>Cancel</button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
               <form className="composer" onSubmit={submitQuestion}>
