@@ -7,9 +7,10 @@
 - Retrieved document metadata is mapped to the actual filename and page used for citations.
 - PostgreSQL Testcontainers verifies migrations, document persistence, conversation ownership, and leave-request confirmation boundaries.
 - PDF ingestion unit tests generate a real PDF and verify page-aware extraction, relational persistence handoff, and embedding-index handoff.
+- `PgVectorIngestionIntegrationTest` uses a deterministic test embedding model with a real PostgreSQL/pgvector Testcontainers instance to verify PDF ingestion, vector persistence, similarity retrieval, and organization-level filtering without paid API calls.
 - Container CI starts PostgreSQL, Spring Boot, and the React/Nginx frontend and checks backend health plus the frontend response.
 
-These checks are deterministic. They do not claim to measure live model groundedness or answer quality.
+These checks are deterministic. They do not claim to measure live model groundedness or answer quality. The pgvector integration test verifies the storage/retrieval plumbing, not the semantic quality of OpenAI embeddings.
 
 ## Synthetic corpus
 
