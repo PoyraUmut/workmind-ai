@@ -45,6 +45,9 @@ Last updated: 2026-12-29
 - [x] PostgreSQL integration coverage verifies conversation/message/citation persistence and user isolation. Backend CI run 67 passed all 11 tests (0 failures, 0 skips) on commit `5d411a990516a1ac86a62de503ca74f691986109`.
 - [x] React UI supports creating new chats, listing recent conversations, switching conversations, and restoring persisted messages/citations after sign-in.
 - [x] Frontend CI run 8 passed the TypeScript check and Vite production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`.
+- [x] Added a Spring AI `@Tool` read-only `listIndexedCompanyDocuments` capability, scoped to the verified organization ID and exposed only per chat request.
+- [x] Document inventory tool returns indexed document metadata only; it cannot read arbitrary tenant IDs or modify data.
+- [x] Backend CI run 72 passed all 11 tests (0 failures, 0 skips) on commit `89d6959d50a02d97818ef75ac0880370e846e0c4`, including the organization-scoped document inventory query.
 
 ## Runtime verification still needed
 - [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
@@ -67,4 +70,4 @@ Backend CI run 67 proves the backend compiled and all 11 tests passed with no fa
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 7 — Persistent, user-owned conversation history is implemented end to end. Backend CI run 67 passed all 11 tests on commit `5d411a990516a1ac86a62de503ca74f691986109`. Frontend supports listing and restoring conversations; the latest frontend CI result is recorded once its build completes. Local Compose/app startup and live OpenAI verification remain outstanding.
+Milestone 8 — Persistent, user-owned conversation history and the first request-scoped read-only AI tool are implemented. Backend CI run 72 passed all 11 tests on commit `89d6959d50a02d97818ef75ac0880370e846e0c4`; Frontend CI run 8 passed the production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`. The tool lists indexed documents for the verified organization only. No write-capable tools are exposed yet. Local Compose/app startup and live OpenAI tool-call verification remain outstanding.
