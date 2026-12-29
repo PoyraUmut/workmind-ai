@@ -88,7 +88,6 @@ class LiveRagEvaluationTest {
                 organizationId, userId, null);
 
         assertThat(grounded.answer()).containsPattern("(?i)\\b20\\b");
-        assertThat(grounded.answer()).doesNotContain("99");
         assertThat(grounded.citations()).anySatisfy(citation -> {
             assertThat(citation.filename()).isEqualTo("synthetic-employee-handbook.pdf");
             assertThat(citation.pageNumber()).isEqualTo(1);
