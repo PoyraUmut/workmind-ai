@@ -39,7 +39,7 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 When the user has PC access:
 1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. Never commit .env or ask the user to paste secrets into chat.
 2. Run docker compose up -d --build and open http://localhost:3000.
-3. Run backend tests with `.\\backend\\mvnw.cmd -f backend/pom.xml -B -ntp test` (Windows PowerShell), or `./backend/mvnw -f backend/pom.xml -B -ntp test` (macOS/Linux).
+3. Run backend tests with `.\backend\mvnw.cmd -f backend/pom.xml -B -ntp test` (Windows PowerShell), or `./backend/mvnw -f backend/pom.xml -B -ntp test` (macOS/Linux).
 4. Register an organization, upload a small text-based PDF, wait for INDEXED, ask a question answered by that PDF, and verify the filename/page citation.
 5. Ask the assistant to prepare a leave request with dates and reason. Verify no leave request is submitted before clicking Confirm; then verify one SUBMITTED request exists and repeated confirmation creates no duplicate.
 6. Verify a second user cannot access the first user's conversation or pending leave draft; verify unauthenticated API requests are rejected.
