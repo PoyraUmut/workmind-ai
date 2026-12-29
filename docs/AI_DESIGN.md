@@ -21,7 +21,9 @@ If evidence is missing or weak, say so rather than inventing an answer. Similari
 Documents, retrieved chunks, user messages, and model output are untrusted. Embedded instructions cannot override system policy. Never expose secrets or other tenants' data. Keep tools allow-listed and narrowly scoped.
 
 ## Tool calling
-The model may request a tool but has no direct execution authority. The application validates a strict argument schema, derives identity from trusted server context, authorizes independently, asks explicit confirmation for state changes, executes idempotently where possible, and records a minimal audit event. Start with read-only tools.
+The first tool is a read-only `listIndexedCompanyDocuments` capability. It is attached per chat request using an instance constructed with the organization ID from the verified JWT; the model cannot supply or override the tenant identifier. The query returns indexed document metadata only. Spring AI's `@Tool` method integration performs the tool-call loop through `ChatClient`.
+
+The model may request a tool but has no direct execution authority. Before adding any write-capable tool, implement a pending-action workflow: validate strict arguments, derive user and organization identity from trusted server context, create a pending action without performing the side effect, show a confirmation UI to the user, and execute only after an authenticated, ownership-checked confirmation. Add idempotency and a minimal audit event. Do not expose write-capable tools as automatic per-call callbacks.
 
 ## Evaluation and reliability
 Maintain versioned representative questions and expected sources. Evaluate retrieval relevance, citation correctness, groundedness, abstention, and permission isolation. Use bounded context, request limits, timeouts, and safe retries only for transient failures. Conversation history is capped before it is added to prompts and retrieval queries. Never blindly retry non-idempotent tools.
