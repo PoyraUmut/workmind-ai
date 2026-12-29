@@ -26,9 +26,11 @@ Last updated: 2026-12-29
 - [x] Chat retrieval scoped by verified JWT organization claim and returns source citations.
 - [x] Unauthenticated chat requests rejected by Spring Security tests.
 - [x] GitHub Actions run 24 passed on commit `d16ba515a36c2e3fd9c2250a8474a751e43c2dfa` after correcting the Spring AI YAML configuration (6 tests, 0 failures).
+- [x] GitHub Actions run 48 passed on commit `086c48516acb265ef6ac6c4b7a28a90985b6925a` (7 tests, 0 failures), including the authenticated chat controller and latest RAG citation/query-limit changes.
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
-- [x] Local filesystem document storage adapter added; upload disabled by default until authorization exists.
+- [x] Local filesystem document storage adapter added; uploaded files under `data/` are ignored by Git.
+- [x] API error handling preserves expected HTTP status codes for request validation and conflicts.
 
 ## Runtime verification still needed
 - [ ] Spring application startup verified.
@@ -37,7 +39,7 @@ Last updated: 2026-12-29
 - [ ] pgvector extension verified in a running database.
 - [ ] Chat endpoint manually verified against a running application.
 
-The GitHub Actions result proves the backend compiled and the authored controller tests passed for the recorded commit. It does not prove local Docker startup, live provider connectivity, or end-to-end application behavior.
+GitHub Actions run 48 proves the backend compiled and all 7 automated tests passed for the recorded commit. It does not prove local Docker startup, Flyway/pgvector initialization, live OpenAI embedding/chat calls, or full upload-to-answer behavior.
 
 ## Remaining
 - [ ] Add Maven Wrapper.
