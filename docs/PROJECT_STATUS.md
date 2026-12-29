@@ -20,6 +20,7 @@ Last updated: 2026-12-29
 - [x] OpenAI `text-embedding-3-small` embedding configuration and Spring AI PgVectorStore added.
 - [x] Uploaded chunks are indexed in pgvector with document, filename, page, and chunk metadata.
 - [x] Internal document-scoped vector search returns source text and original page metadata.
+- [x] GitHub Actions run 24 passed on commit `d16ba515a36c2e3fd9c2250a8474a751e43c2dfa` after correcting the Spring AI YAML configuration (6 tests, 0 failures).
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
 - [x] Local filesystem document storage adapter added; upload disabled by default until authorization exists.
