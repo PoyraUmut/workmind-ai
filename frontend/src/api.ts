@@ -1,0 +1,84 @@
+export interface AuthResponse {
+  accessToken: string;
+  tokenType: string;
+  expiresInSeconds: number;
+  userId: string;
+  organizationId: string;
+  role: string;
+}
+
+export interface Citation {
+  sourceId: string;
+  documentId: string;
+  filename: string;
+  pageNumber: number;
+}
+
+export interface ChatResponse {
+  answer: string;
+  citations: Citation[];
+}
+
+export interface DocumentUploadResponse {
+  id: string;
+  filename: string;
+  pageCount: number;
+  chunkCount: number;
+  status: "INDEXED" | "EMBEDDING_FAILED" | string;
+}
+
+interface ApiError {
+  message?: string;
+}
+
+async function request<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+  if (options.body && !(options.body instanceof FormData)) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const response = await fetch(path, { ...options, headers });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({} as ApiError)) as ApiError;
+    throw new Error(error.message ?? `Request failed with status ${response.status}`);
+  }
+  return response.json() as Promise<T>;
+}
+
+export function register(input: {
+  organizationName: string;
+  fullName: string;
+  email: string;
+  password: string;
+}) {
+  return request<AuthResponse>("/api/v1/auth/register", {
+    method: "POST",
+    body: JSON.stringify(input)
+  });
+}
+
+export function login(input: { email: string; password: string }) {
+  return request<AuthResponse>("/api/v1/auth/login", {
+    method: "POST",
+    body: JSON.stringify(input)
+  });
+}
+
+export function uploadDocument(file: File, token: string) {
+  const body = new FormData();
+  body.append("file", file);
+  return request<DocumentUploadResponse>("/api/v1/documents", {
+    method: "POST",
+    body
+  }, token);
+}
+
+export function askQuestion(message: string, token: string) {
+  return request<ChatResponse>("/api/v1/chat", {
+    method: "POST",
+    body: JSON.stringify({ message })
+  }, token);
+}
