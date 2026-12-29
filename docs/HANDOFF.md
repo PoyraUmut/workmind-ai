@@ -13,18 +13,21 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Repository: `PoyraUmut/workmind-ai`, default branch `main`.
 - Initial project documentation is present.
 - Backend Maven scaffold and initial LLM chat endpoint are authored.
-- Controller tests and Java 21 GitHub Actions CI are present. The first workflow run had entered the Maven test step but had not yet returned a final result when this status was written.
-- PostgreSQL 17 + pgvector Docker Compose service and extension initialization script are present.
-- No build, test, application startup, database startup, or live provider call is currently marked verified.
+- Controller tests and Java 21 GitHub Actions CI are present.
+- CI run 1 passed on commit `5b19d2440c2dd2005af4566e03fd2ff51cda4ca1`; backend compilation and the authored tests passed.
+- PostgreSQL 17 + pgvector Docker Compose service and extension initialization script are present but have not been run.
+- Spring application startup and live OpenAI provider request are not verified.
 - No user-side action currently blocks further repository work.
 
 ## Immediate next actions
-1. Check the latest GitHub Actions run and fix any build/test failures.
-2. Add Maven Wrapper and ensure reproducible builds.
-3. Add PostgreSQL driver, persistence configuration, and schema migrations when implementing document/conversation persistence.
-4. Complete the chat slice with startup and provider verification.
-5. Implement document ingestion, retrieval, citations, and permission enforcement in roadmap order.
-6. Update status and this handoff after meaningful milestones.
+1. Add Maven Wrapper and keep CI reproducible.
+2. Add PostgreSQL driver, persistence configuration, and schema migrations with the first persistence feature.
+3. Add document upload and ingestion pipeline.
+4. Implement embeddings, pgvector retrieval, and source citations with permission-aware filters.
+5. Add focused identity/access boundaries and tests.
+6. Add controlled tool calling and conversation persistence.
+7. Add React UI and deployment documentation.
+8. Update status and this handoff after meaningful milestones.
 
 ## Local-only tasks
 When local validation is necessary, provide one consolidated checklist for JDK/Maven, Docker, environment variables, startup, tests, and provider setup. Record those tasks here before asking the user. Never ask for a secret to be pasted into chat.
