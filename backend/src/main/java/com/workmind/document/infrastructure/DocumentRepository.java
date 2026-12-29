@@ -1,0 +1,36 @@
+package com.workmind.document.infrastructure;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public class DocumentRepository {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public DocumentRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public void save(UUID id, String filename, String storagePath, int pageCount,
+                     List<ChunkRecord> chunks, OffsetDateTime createdAt) {
+        jdbcTemplate.update("""
+                INSERT INTO documents (id, filename, storage_path, page_count, status, created_at)
+                VALUES (?, ?, ?, ?, 'INGESTED', ?)
+                """, id, filename, storagePath, pageCount, createdAt);
+        for (int index = 0; index < chunks.size(); index++) {
+            ChunkRecord chunk = chunks.get(index);
+            jdbcTemplate.update("""
+                    INSERT INTO document_chunks (document_id, chunk_index, page_number, content)
+                    VALUES (?, ?, ?, ?)
+                    """, id, index, chunk.pageNumber(), chunk.content());
+        }
+    }
+
+    public record ChunkRecord(int pageNumber, String content) {
+    }
+}
