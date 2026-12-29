@@ -20,7 +20,9 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - GitHub Actions run 13 passed on commit `1283f7bc3026a876d63f9600e25be527fa5e596b`; 6 tests passed with 0 failures (3 chunker + 3 chat controller).
 - Upload is disabled by default. It now requires a verified Owner/Admin JWT and stores organization/uploader ownership; documents are shared organization-wide. Keep disabled until local runtime verification and a security review.
 - Organization registration/login, HS256 JWT authentication, Owner/Admin upload authorization, organization-scoped retrieval, and cited RAG chat are implemented.
-- GitHub Actions run 48 passed on commit `086c48516acb265ef6ac6c4b7a28a90985b6925a`; all 7 tests passed. No local Spring/PostgreSQL startup or live OpenAI call is verified.
+- PostgreSQL Testcontainers integration tests verify Flyway migrations, pgvector extension/vector_store initialization, and organization-owned document/chunk persistence.
+- Testcontainers is pinned to 1.21.4 to support current Docker API versions. GitHub Actions run 52 passed on commit `773ffa903964ab20b06c40e599aa5acdc9ddcaf0`; all 9 tests passed with 0 skips.
+- No local Docker Compose startup or live OpenAI chat/embedding call is verified.
 - No user-side action currently blocks further repository work.
 
 ## Immediate next actions
@@ -37,7 +39,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 When the user has PC access, run one consolidated verification pass:
 1. Copy `.env.example` to `.env`; set real `OPENAI_API_KEY`, a strong `JWT_SECRET`, and `DOCUMENT_UPLOAD_ENABLED=true` for local testing only.
 2. Run `docker compose up -d postgres` and confirm the container is healthy.
-3. Run `mvn -f backend/pom.xml test`.
+3. Run `mvn -f backend/pom.xml test` (includes Testcontainers integration tests; Testcontainers 1.21.4 is pinned for current Docker API compatibility).
 4. Run `mvn -f backend/pom.xml spring-boot:run` and confirm Flyway migrations and PgVectorStore initialization complete.
 5. Register an organization, log in, upload a small text-based PDF, confirm status `INDEXED`, then ask a question whose answer is in that PDF and verify citation filename/page.
 6. Confirm an unauthenticated chat request is rejected and a user from another organization cannot retrieve the document.
