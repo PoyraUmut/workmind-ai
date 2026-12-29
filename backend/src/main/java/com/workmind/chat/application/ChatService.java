@@ -43,9 +43,9 @@ public class ChatService {
 
         String historyText = history.stream()
                 .map(item -> item.role() + ": " + item.content())
-                .reduce((left, right) -> left + "\\n" + right)
+                .reduce((left, right) -> left + "\n" + right)
                 .orElse("");
-        String retrievalQuery = historyText.isBlank() ? message : historyText + "\\nCurrent question: " + message;
+        String retrievalQuery = historyText.isBlank() ? message : historyText + "\nCurrent question: " + message;
         List<KnowledgeSource> sources = knowledgeSearchService.searchWithinOrganization(
                 organizationId, retrievalQuery, 5);
 
@@ -59,14 +59,14 @@ public class ChatService {
                 .mapToObj(index -> {
                     KnowledgeSource source = sources.get(index);
                     return "[S" + (index + 1) + "] " + source.filename() + " (page "
-                            + source.pageNumber() + ")\\n" + source.content();
+                            + source.pageNumber() + ")\n" + source.content();
                 })
-                .reduce((left, right) -> left + "\\n\\n" + right)
+                .reduce((left, right) -> left + "\n\n" + right)
                 .orElse("");
 
         String answer = chatClient.prompt()
-                .system(SYSTEM_PROMPT + "\\n\\nConversation history (for reference resolution only):\\n"
-                        + historyText + "\\n\\nCompany document excerpts:\\n" + context)
+                .system(SYSTEM_PROMPT + "\n\nConversation history (for reference resolution only):\n"
+                        + historyText + "\n\nCompany document excerpts:\n" + context)
                 .user(message)
                 .call()
                 .content();
