@@ -17,12 +17,12 @@ public class KnowledgeSearchService {
         this.vectorStore = vectorStore;
     }
 
-    public List<KnowledgeSource> searchWithinDocument(UUID documentId, String query, int topK) {
-        if (documentId == null || query == null || query.isBlank() || query.length() > 2000) {
-            throw new IllegalArgumentException("A document ID and a query of 1 to 2,000 characters are required.");
+    public List<KnowledgeSource> searchWithinOrganization(UUID organizationId, String query, int topK) {
+        if (organizationId == null || query == null || query.isBlank() || query.length() > 2000) {
+            throw new IllegalArgumentException("An organization ID and a query of 1 to 2,000 characters are required.");
         }
         int resultLimit = Math.max(1, Math.min(topK, 10));
-        String filter = "document_id == '" + documentId + "'";
+        String filter = "organization_id == '" + organizationId + "'";
         return vectorStore.similaritySearch(SearchRequest.builder()
                         .query(query)
                         .topK(resultLimit)
