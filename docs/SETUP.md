@@ -117,7 +117,7 @@ Pending drafts are listed at GET /api/v1/leave-requests/pending. The signed-in u
 Messages must be non-blank and at most 4,000 characters. Chat requires a Bearer JWT and searches only the authenticated organization’s indexed documents. Citations are returned only for source labels referenced by the generated answer.
 
 ## Health
-Spring Boot Actuator exposes `/actuator/health`.
+Spring Boot Actuator exposes public `/actuator/health` plus authenticated aggregate metrics at `/actuator/metrics/workmind.ai.requests`, `/actuator/metrics/workmind.ai.tokens`, and `/actuator/metrics/workmind.ai.request.duration`. Token counters are populated only when the provider returns usage metadata. Metrics contain no prompt or document text; they are not currency estimates.
 
 ## Live RAG evaluation
 
