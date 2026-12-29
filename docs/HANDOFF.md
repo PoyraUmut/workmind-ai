@@ -23,13 +23,13 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - No user-side action currently blocks further repository work.
 
 ## Immediate next actions
-1. Confirm CI for the PDF ingestion changes and fix any failures.
-2. Add Maven Wrapper and keep CI reproducible.
-3. Implement chat RAG orchestration and return source citations in chat responses.
-4. Add identity, organization/document ownership, and permission-aware retrieval before enabling upload outside local development.
-5. Add integration tests for PostgreSQL migrations and PDF ingestion.
-6. Add controlled tool calling and conversation persistence.
-7. Add React UI and deployment documentation.
+1. Add Maven Wrapper and keep CI reproducible.
+2. Add PostgreSQL/Testcontainers integration tests for migrations, vector metadata filters, and document ingestion.
+3. Add document-level ACLs if the product requires private documents within one organization.
+4. Add conversation persistence and context-aware chat history.
+5. Add a React UI for registration, login, PDF upload, and cited chat.
+6. Add narrowly scoped tool calling with application authorization and confirmation.
+7. Add evaluation, deployment, and operational safeguards.
 8. Update status and this handoff after meaningful milestones.
 
 ## Local-only tasks
