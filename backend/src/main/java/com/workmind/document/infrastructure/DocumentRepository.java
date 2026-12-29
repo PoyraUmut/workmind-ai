@@ -2,6 +2,7 @@ package com.workmind.document.infrastructure;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -16,6 +17,7 @@ public class DocumentRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    @Transactional
     public void save(UUID id, String filename, String storagePath, int pageCount,
                      List<ChunkRecord> chunks, OffsetDateTime createdAt) {
         jdbcTemplate.update("""
