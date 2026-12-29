@@ -55,12 +55,12 @@ This is a local container deployment, not a production hosting configuration. It
 ## Backend
 From repository root (Windows PowerShell):
 
-```bash
+```powershell
 .\backend\mvnw.cmd -f backend/pom.xml -B -ntp test
 .\backend\mvnw.cmd -f backend/pom.xml -B -ntp spring-boot:run
 ```
 
-The repository includes the official Apache Maven Wrapper 3.3.4 in `backend/`, pinned to Maven 3.9.16. On Windows PowerShell, use `.\\backend\\mvnw.cmd`; on macOS/Linux, use `./backend/mvnw`. CI uses the same wrapper, so local and CI builds share the Maven version.
+The repository includes the official Apache Maven Wrapper 3.3.4 in `backend/`, pinned to Maven 3.9.16. On Windows PowerShell, use `.\backend\mvnw.cmd`; on macOS/Linux, use `./backend/mvnw`. CI uses the same wrapper, so local and CI builds share the Maven version.
 
 ## API documentation
 
