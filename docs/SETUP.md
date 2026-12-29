@@ -16,6 +16,8 @@ Important variables:
 - `OPENAI_CHAT_MODEL`: defaults to `gpt-4.1-mini`
 - `SERVER_PORT`: defaults to `8080`
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`: local database settings
+- `DOCUMENT_STORAGE_LOCATION`: local document file storage directory
+- `DOCUMENT_UPLOAD_ENABLED`: defaults to `false`; set to `true` only for local development until authentication and document permissions are implemented
 
 The committed `.env.example` contains placeholders only. The Compose password fallback is for local development, not production.
 
@@ -38,6 +40,14 @@ mvn -f backend/pom.xml spring-boot:run
 ```
 
 The Maven Wrapper will be added so contributors can build without separately installing Maven.
+
+## PDF document ingestion
+
+The backend exposes `POST /api/v1/documents` as a multipart request with a `file` field. It accepts readable, text-based PDFs up to 10 MB and 200 pages, extracts text page by page, chunks the text with bounded overlap, and stores document metadata/chunks in PostgreSQL. Original files are stored under `DOCUMENT_STORAGE_LOCATION`.
+
+Document upload is disabled by default because identity, tenant isolation, and document-level authorization are not implemented yet. For local-only development, set `DOCUMENT_UPLOAD_ENABLED=true`. Do not expose this endpoint on a public or production deployment until the identity and permission-aware retrieval milestone is complete. Scanned/image-only PDFs are not OCR-processed and will be rejected when no text can be extracted.
+
+The storage implementation is a local filesystem adapter for development. It is not a production object-storage solution.
 
 ## Chat endpoint
 `POST /api/v1/chat`
