@@ -39,6 +39,27 @@ public class DocumentRepository {
                 status, indexedAt, id);
     }
 
+
+    public List<IndexedDocument> findIndexedDocuments(UUID organizationId) {
+        return jdbcTemplate.query("""
+                SELECT id, filename, page_count, status, created_at
+                FROM documents
+                WHERE organization_id = ? AND status = 'INDEXED'
+                ORDER BY created_at DESC
+                LIMIT 50
+                """, (rs, row) -> new IndexedDocument(
+                rs.getObject("id", UUID.class),
+                rs.getString("filename"),
+                rs.getInt("page_count"),
+                rs.getString("status"),
+                rs.getObject("created_at", OffsetDateTime.class)
+        ), organizationId);
+    }
+
+    public record IndexedDocument(UUID id, String filename, int pageCount, String status,
+                                  OffsetDateTime createdAt) {
+    }
+
     public record ChunkRecord(int pageNumber, String content) {
     }
 }
