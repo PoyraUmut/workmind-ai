@@ -33,6 +33,25 @@ docker compose ps
 
 The service uses PostgreSQL 17 with the pgvector image and initializes the `vector` extension on first volume creation. If you change initialization scripts after the volume already exists, the init script will not run again automatically; recreate the local volume only when it is safe to discard local data.
 
+
+## Full-stack Docker Compose
+
+For a complete local container run, copy .env.example to .env and set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true if you intend to test uploads. Keep these values local and never commit .env.
+
+Build and start PostgreSQL, backend, and frontend:
+
+\`\`\`bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f backend
+\`\`\`
+
+Open the frontend at http://localhost:3000. The Nginx container proxies /api and /actuator requests to the backend service. The backend is also exposed at http://localhost:8080, and PostgreSQL at localhost:5432.
+
+Stop the services with docker compose down. The PostgreSQL named volume and local data/documents directory are retained. Use docker compose down -v only when you intentionally want to delete the local database volume.
+
+This is a local container deployment, not a production hosting configuration. It still uses local filesystem document storage, has no TLS/reverse-proxy hardening, and requires production-grade secrets, storage, backups, monitoring, and deployment controls before public exposure.
+
 ## Backend
 From repository root:
 
