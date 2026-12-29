@@ -5,7 +5,7 @@ Commands below describe the intended workflow. They are not marked as executed u
 ## Prerequisites
 - Java 21 JDK
 - Docker with Compose
-- Maven 3.9+ is needed only until the Maven Wrapper is added; the wrapper is the intended project-wide entry point.
+- Maven installation is not required; the committed Maven Wrapper downloads the pinned Maven distribution.
 - LLM provider API key for live model calls
 
 ## Environment
@@ -53,14 +53,14 @@ Stop the services with docker compose down. The PostgreSQL named volume and loca
 This is a local container deployment, not a production hosting configuration. It still uses local filesystem document storage, has no TLS/reverse-proxy hardening, and requires production-grade secrets, storage, backups, monitoring, and deployment controls before public exposure.
 
 ## Backend
-From repository root:
+From repository root (Windows PowerShell):
 
 ```bash
-mvn -f backend/pom.xml test
-mvn -f backend/pom.xml spring-boot:run
+.\backend\mvnw.cmd -f backend/pom.xml -B -ntp test
+.\backend\mvnw.cmd -f backend/pom.xml -B -ntp spring-boot:run
 ```
 
-The Maven Wrapper is still pending. Until it is generated, use an installed Maven 3.9+ distribution. CI currently uses Maven installed on the GitHub runner.
+The repository includes the official Apache Maven Wrapper 3.3.4 in `backend/`, pinned to Maven 3.9.16. On Windows PowerShell, use `backend\\mvnw.cmd`; on macOS/Linux, use `./backend/mvnw`. CI uses the same wrapper, so local and CI builds share the Maven version.
 
 ## API documentation
 
