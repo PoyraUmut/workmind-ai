@@ -27,4 +27,4 @@ jobs:
       - name: Build backend image
         run: docker build -f backend/Dockerfile -t workmind-backend:ci .
       - name: Build frontend image
-        run: docker build -f Dockerfile -t workmind-frontend:ci frontend
+        run: docker build -f frontend/Dockerfile -t workmind-frontend:ci frontend
