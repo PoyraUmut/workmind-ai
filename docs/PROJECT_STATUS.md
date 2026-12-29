@@ -19,7 +19,12 @@ Last updated: 2026-12-29
 - [x] PDF upload validation and page-aware PDFBox text extraction authored.
 - [x] OpenAI `text-embedding-3-small` embedding configuration and Spring AI PgVectorStore added.
 - [x] Uploaded chunks are indexed in pgvector with document, filename, page, and chunk metadata.
-- [x] Internal document-scoped vector search returns source text and original page metadata.
+- [x] Internal organization-scoped vector search returns source text and original page metadata.
+- [x] Organization registration and login endpoints added with BCrypt password hashes.
+- [x] Short-lived HS256 JWT authentication and stateless Spring Security configured.
+- [x] Document upload restricted to Owner/Admin and associated with organization/uploader IDs.
+- [x] Chat retrieval scoped by verified JWT organization claim and returns source citations.
+- [x] Unauthenticated chat requests rejected by Spring Security tests.
 - [x] GitHub Actions run 24 passed on commit `d16ba515a36c2e3fd9c2250a8474a751e43c2dfa` after correcting the Spring AI YAML configuration (6 tests, 0 failures).
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
@@ -37,9 +42,9 @@ The GitHub Actions result proves the backend compiled and the authored controlle
 ## Remaining
 - [ ] Add Maven Wrapper.
 - [ ] Verify PostgreSQL/Flyway startup and PDF upload end-to-end in a local environment.
-- [ ] Add document access control and tenant-aware document ownership.
-- [ ] Add chat RAG orchestration and return verified source citations in chat responses.
-- [ ] Add identity and permission-aware retrieval.
+- [ ] Add finer document-level visibility/ACL rules beyond organization-wide knowledge access.
+- [ ] Add integration tests for PostgreSQL migrations, pgvector filters, and PDF-to-embedding ingestion.
+- [ ] Add auth hardening needed for production (email verification, password reset, rate limiting, refresh-token lifecycle).
 - [ ] Add controlled tool calling and confirmation.
 - [ ] Add conversation persistence and React UI.
 - [ ] Add evaluation, operational safeguards, and deployment guide.
