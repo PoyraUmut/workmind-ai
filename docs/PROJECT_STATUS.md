@@ -59,13 +59,14 @@ Last updated: 2026-12-29
 - [x] Multi-stage backend and frontend Dockerfiles added; Nginx serves the React build and proxies API requests to Spring Boot.
 - [x] Docker Compose now defines PostgreSQL, backend, and frontend services with database health dependency and persistent database/document storage.
 - [x] Container CI run 3 successfully validated Compose configuration and built both backend and frontend images on commit `e3e7f74cd8b96db6aba2cfc2679844a96f939440`.
-- [x] Container CI workflow extended to start the complete Compose stack, verify backend health and frontend response, then clean up; run 7 is pending.
+- [x] Container CI run 7 passed on commit `df63082d5c28049610ae5669fe698ccabf989221`: validated Compose, built both images, started PostgreSQL/backend/frontend, verified `/actuator/health` and the frontend HTML response, and cleaned up.
 - [x] React UI displays pending leave drafts and requires an explicit Confirm click before submission; users can cancel drafts.
 - [x] Frontend CI run 14 passed the TypeScript check and Vite production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`.
 
 ## Runtime verification still needed
 - [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
-- [ ] Docker Compose database startup verified in the user's local environment.
+- [x] Full Docker Compose startup and backend/frontend smoke checks passed in GitHub Actions Container CI run 7.
+- [ ] Docker Compose startup verified in the user's local environment.
 - [ ] Spring application startup verified in the user's local environment.
 - [ ] Live OpenAI chat and embedding calls verified.
 - [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified from the browser.
@@ -84,4 +85,4 @@ Backend CI run 88 proves the backend compiled and all 12 tests passed with no fa
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 10 — Read-only and confirmation-gated AI tools are implemented, and the application is containerized for local full-stack runs. Backend CI run 88 passed all 12 tests; Frontend CI run 14 passed the production build; Container CI run 3 built both images. Container CI run 7 is smoke-testing the complete Compose stack. Local Compose/app startup, live OpenAI tool-call behavior, and full browser confirmation flow remain outstanding.
+Milestone 10 — Read-only and confirmation-gated AI tools are implemented, and the application is containerized for local full-stack runs. Backend CI run 88 passed all 12 tests; Frontend CI run 14 passed the production build; Container CI run 3 built both images. Container CI run 7 successfully smoke-tested the complete Compose stack. Local Compose/app startup, live OpenAI tool-call behavior, and full browser confirmation flow remain outstanding.
