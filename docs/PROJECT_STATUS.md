@@ -10,20 +10,24 @@ Last updated: 2026-12-29
 - [x] Initial `POST /api/v1/chat` request/response/controller/service added.
 - [x] Request validation and consistent API error response added.
 - [x] Controller tests authored for valid, blank, and oversized messages.
-- [x] Java 21 backend CI workflow added.
+- [x] Java 21 GitHub Actions backend test workflow added.
+- [x] Local PostgreSQL 17 + pgvector Docker Compose service added.
+- [x] Database initialization script enables the pgvector extension.
 
 ## Runtime verification
 - [ ] Maven build executed successfully.
 - [ ] Automated tests executed successfully.
 - [ ] Spring application startup verified.
 - [ ] Live OpenAI provider call verified.
-- [ ] API behavior verified against a running application.
+- [ ] Docker Compose database startup verified.
+- [ ] pgvector extension verified in a running database.
 
-The repository changes above are present, but no build, test, startup, or live provider call has yet been executed in this environment. Authored tests are not the same as passing tests.
+The GitHub Actions run for the initial backend commit was observed starting and entering the Maven test step, but it had not completed at the time of this update. No build/test result is claimed yet. Authored tests are not the same as passing tests.
 
 ## Remaining
-- [ ] Add Maven Wrapper and verify build/test workflow.
-- [ ] Add PostgreSQL/pgvector Docker Compose environment.
+- [ ] Review CI result and fix any compile/test failures.
+- [ ] Add Maven Wrapper.
+- [ ] Connect backend persistence to PostgreSQL and add migrations.
 - [ ] Add document upload and ingestion.
 - [ ] Add embeddings, vector retrieval, and source citations.
 - [ ] Add identity and permission-aware retrieval.
@@ -32,4 +36,4 @@ The repository changes above are present, but no build, test, startup, or live p
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 1 — Initial LLM chat vertical slice has been authored, but is not yet runtime-verified. Local validation is still required.
+Milestone 1 — Initial LLM chat slice and local vector database infrastructure are authored. Runtime behavior is not yet verified.
