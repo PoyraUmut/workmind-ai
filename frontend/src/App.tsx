@@ -5,7 +5,7 @@ import type { AuthResponse, ChatResponse, ConversationSummary, DocumentUploadRes
 
 type AuthMode = "login" | "register";
 type Message = {
-  id: number;
+  id: string | number;
   role: "user" | "assistant";
   text: string;
   citations?: ChatResponse["citations"];
