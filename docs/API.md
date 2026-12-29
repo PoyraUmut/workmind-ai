@@ -23,6 +23,9 @@ These endpoints are permitted without a JWT for local exploration. The business 
 | POST | `/api/v1/leave-requests/{id}/confirm` | Explicitly submit a pending leave draft | JWT |
 | POST | `/api/v1/leave-requests/{id}/cancel` | Cancel a pending leave draft | JWT |
 | GET | `/actuator/health` | Application health | Public |
+| GET | `/actuator/metrics/workmind.ai.requests` | Aggregate model request count | JWT |
+| GET | `/actuator/metrics/workmind.ai.tokens` | Aggregate prompt/completion/total tokens | JWT |
+| GET | `/actuator/metrics/workmind.ai.request.duration` | Aggregate model request latency | JWT |
 
 ## Authentication
 
@@ -40,6 +43,10 @@ Organization and user scope are taken from verified token claims, never from mod
 - Chat retrieval is organization-scoped and returns citations when source material is used.
 - A leave-request tool call creates a pending draft only. The user must explicitly confirm it before a request is submitted.
 - Confirmation is ownership-checked and idempotent. Manager approval/rejection is not implemented.
+
+## AI usage metrics
+
+When the provider returns usage metadata, WorkMind records aggregate request counts, latency, and prompt/completion/total token counters tagged by model. The metrics do not contain prompts, answers, document content, user IDs, or organization IDs. Query the authenticated Actuator metrics endpoints listed above. These are token metrics, not currency estimates; model pricing is deliberately not hardcoded.
 
 ## Production note
 
