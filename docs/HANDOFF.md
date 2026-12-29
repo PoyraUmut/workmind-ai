@@ -18,11 +18,11 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Read-only AI tool: listIndexedCompanyDocuments. It is attached per chat request and receives the organization ID from the verified JWT; the model cannot choose a tenant.
 - Write-workflow tool: prepareLeaveRequest. It creates a pending draft with a 10-minute expiry and never submits the request. The authenticated user must explicitly confirm through POST /api/v1/leave-requests/{id}/confirm. A cancel endpoint is also available. Repeated draft preparation with identical details in one conversation reuses the existing unexpired draft. Confirmation is ownership-checked, transactional, and idempotent.
 - Leave requests are stored with status SUBMITTED; manager approval/rejection and notifications are not implemented.
-- Backend CI run 84 passed all 12 tests (0 failures, 0 skips) on commit ff2efc31a83475fa9af01c4475d1f1ea084134e2.
+- Backend CI run 88 passed all 12 tests (0 failures, 0 skips) on commit b66384967e4734627e13d24364c9c428d14d728a. Flyway V6 adds a partial unique index so repeated/concurrent identical draft preparations cannot create duplicate active drafts.
 - Frontend CI run 14 passed TypeScript checks and the Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
 - PostgreSQL Testcontainers CI verifies Flyway migrations through V5, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
 - Backend and frontend Dockerfiles plus a full-stack Compose definition are present. Nginx proxies API requests to Spring Boot; PostgreSQL and local document storage use persistent volumes.
-- Container CI run 2 is validating Compose and building both images. No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
+- Container CI run 3 successfully validated Compose configuration and built both images. Container CI run 7 additionally starts the full stack and checks backend health plus the frontend response. No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
 
 ## Immediate next actions
 1. Add Maven Wrapper and use it consistently in CI and setup docs.
