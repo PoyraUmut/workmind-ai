@@ -28,3 +28,20 @@ jobs:
         run: docker build -f backend/Dockerfile -t workmind-backend:ci .
       - name: Build frontend image
         run: docker build -f frontend/Dockerfile -t workmind-frontend:ci frontend
+      - name: Start full stack
+        run: docker compose up -d
+      - name: Verify backend health
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8080/actuator/health; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose logs backend
+          exit 1
+      - name: Verify frontend response
+        run: curl --fail --silent http://localhost:3000/ | grep -q "WorkMind AI"
+      - name: Stop full stack
+        if: always()
+        run: docker compose down -v
