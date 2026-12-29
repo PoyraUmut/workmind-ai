@@ -45,14 +45,36 @@ public class LeaveRequestWorkflowService {
         }
 
         OffsetDateTime now = OffsetDateTime.now();
-        List<PendingLeaveRequestResponse> existing = jdbcTemplate.query("""
+        jdbcTemplate.update("""
+                UPDATE pending_leave_requests
+                SET status = 'CANCELLED'
+                WHERE organization_id = ? AND requested_by = ? AND conversation_id = ?
+                  AND start_date = ? AND end_date = ? AND reason = ?
+                  AND status = 'AWAITING_CONFIRMATION' AND expires_at <= ?
+                """, organizationId, userId, conversationId, startDate, endDate, reason, now);
+
+        UUID id = UUID.randomUUID();
+        OffsetDateTime expiresAt = now.plusMinutes(10);
+        int inserted = jdbcTemplate.update("""
+                INSERT INTO pending_leave_requests
+                    (id, organization_id, requested_by, conversation_id, start_date, end_date,
+                     reason, status, expires_at, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'AWAITING_CONFIRMATION', ?, ?)
+                ON CONFLICT (organization_id, requested_by, conversation_id, start_date, end_date, reason)
+                    WHERE status = 'AWAITING_CONFIRMATION'
+                DO NOTHING
+                """, id, organizationId, userId, conversationId, startDate, endDate, reason, expiresAt, now);
+        if (inserted == 1) {
+            return new PendingLeaveRequestResponse(
+                    id, startDate, endDate, reason, expiresAt, "AWAITING_CONFIRMATION", null);
+        }
+
+        return jdbcTemplate.queryForObject("""
                 SELECT id, start_date, end_date, reason, expires_at, status, leave_request_id
                 FROM pending_leave_requests
                 WHERE organization_id = ? AND requested_by = ? AND conversation_id = ?
                   AND start_date = ? AND end_date = ? AND reason = ?
                   AND status = 'AWAITING_CONFIRMATION' AND expires_at > ?
-                ORDER BY created_at DESC
-                LIMIT 1
                 """, (rs, row) -> new PendingLeaveRequestResponse(
                 rs.getObject("id", UUID.class),
                 rs.getObject("start_date", LocalDate.class),
@@ -62,20 +84,6 @@ public class LeaveRequestWorkflowService {
                 rs.getString("status"),
                 rs.getObject("leave_request_id", UUID.class)
         ), organizationId, userId, conversationId, startDate, endDate, reason, now);
-        if (!existing.isEmpty()) {
-            return existing.getFirst();
-        }
-
-        UUID id = UUID.randomUUID();
-        OffsetDateTime expiresAt = now.plusMinutes(10);
-        jdbcTemplate.update("""
-                INSERT INTO pending_leave_requests
-                    (id, organization_id, requested_by, conversation_id, start_date, end_date,
-                     reason, status, expires_at, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 'AWAITING_CONFIRMATION', ?, ?)
-                """, id, organizationId, userId, conversationId, startDate, endDate, reason, expiresAt, now);
-        return new PendingLeaveRequestResponse(
-                id, startDate, endDate, reason, expiresAt, "AWAITING_CONFIRMATION", null);
     }
 
     public List<PendingLeaveRequestResponse> findPending(UUID organizationId, UUID userId) {
