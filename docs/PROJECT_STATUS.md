@@ -63,6 +63,7 @@ Last updated: 2026-12-29
 - [x] KnowledgeSearchService unit tests verify organization metadata filtering, result-limit clamping, similarity threshold, and filename/page metadata mapping.
 - [x] Added a representative RAG evaluation fixture and docs covering grounded answers, abstention, prompt injection, follow-up context, and tenant isolation.
 - [x] Backend CI run 89 passed all 14 tests (0 failures, 0 skips) on commit `c03dbe00cdd84ee20da03bf888206dc854b817cd`.
+- [x] Backend CI run 90 also passed all 14 tests (0 failures, 0 skips) with the RAG evaluation fixture present on commit `954b70886b33601039f2322a9c8f7fdc305cf660`.
 - [x] React UI displays pending leave drafts and requires an explicit Confirm click before submission; users can cancel drafts.
 - [x] Frontend CI run 14 passed the TypeScript check and Vite production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`.
 
