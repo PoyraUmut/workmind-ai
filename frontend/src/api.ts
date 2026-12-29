@@ -81,6 +81,7 @@ async function request<T>(path: string, options: RequestInit = {}, token?: strin
     const error = await response.json().catch(() => ({} as ApiError)) as ApiError;
     throw new Error(error.message ?? "Request failed with status " + response.status);
   }
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 
