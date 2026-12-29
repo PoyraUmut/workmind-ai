@@ -14,6 +14,7 @@ Copy `.env.example` to `.env` and replace placeholder values. Spring Boot import
 Important variables:
 - `OPENAI_API_KEY`: required for live OpenAI requests
 - `OPENAI_CHAT_MODEL`: defaults to `gpt-4.1-mini`
+- `OPENAI_CHAT_MAX_TOKENS`: defaults to `800` generated tokens per chat completion; adjust deliberately for the response length and cost you want
 - `OPENAI_EMBEDDING_MODEL`: defaults to `text-embedding-3-small`; a valid OpenAI API key is required for document indexing
 - `SERVER_PORT`: defaults to `8080`
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`: local database settings
