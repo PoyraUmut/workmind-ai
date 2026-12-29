@@ -23,7 +23,7 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - Frontend CI run 14 passed TypeScript checks and Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
 - Container CI run 9 passed Compose validation, image builds, PostgreSQL/backend/frontend startup, backend health, and frontend response on commit 954b70886b33601039f2322a9c8f7fdc305cf660.
 - RAG evaluation fixture/rubric exists; no live-model benchmark has been run.
-- OpenAPI/Swagger UI dependency 2.10.3 has been added for the Spring Boot 3.5 line. Swagger/OpenAPI routes are permitted in SecurityConfiguration. This latest change is awaiting CI verification.
+- OpenAPI/Swagger UI dependency 2.10.3 has been added for the Spring Boot 3.5 line. Swagger/OpenAPI routes are permitted in SecurityConfiguration. Backend CI run 92 passed all 14 tests (0 failures, 0 skips), and Container CI run 11 passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit 39af051803adfd5cf6517659ffe05bffe855e5d9.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
