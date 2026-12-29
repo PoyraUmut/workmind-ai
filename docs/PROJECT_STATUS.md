@@ -37,6 +37,13 @@ Last updated: 2026-12-29
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
 - [x] Local filesystem document storage adapter added; uploaded files under `data/` are ignored by Git.
 - [x] API error handling preserves expected HTTP status codes for request validation and conflicts.
+- [x] Flyway V4 adds persistent conversations, ordered messages, and normalized source citations.
+- [x] Chat requests create or continue conversations; every user and assistant turn is persisted.
+- [x] Conversation history API lists the signed-in user's conversations and returns messages with their saved citations.
+- [x] Conversation ownership is enforced by both organization and user ID; another user receives not-found for a conversation they do not own.
+- [x] Bounded prior conversation context (last 10 messages, max 8,000 characters) is used for reference resolution and retrieval; retrieved documents remain the only evidence for company facts.
+- [x] PostgreSQL integration coverage verifies conversation/message/citation persistence and user isolation. Backend CI run 67 passed all 11 tests (0 failures, 0 skips) on commit `5d411a990516a1ac86a62de503ca74f691986109`.
+- [x] React UI supports creating new chats, listing recent conversations, switching conversations, and restoring persisted messages/citations after sign-in.
 
 ## Runtime verification still needed
 - [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
@@ -46,7 +53,7 @@ Last updated: 2026-12-29
 - [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified from the browser.
 - [ ] Frontend/backend browser flow manually verified locally.
 
-GitHub Actions run 52 proves the backend compiled and all 9 tests passed with no skips. The two Testcontainers tests exercised PostgreSQL 17, Flyway, pgvector schema initialization, and document persistence. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat calls, or the full upload-to-answer flow.
+Backend CI run 67 proves the backend compiled and all 11 tests passed with no failures or skips. Testcontainers exercised PostgreSQL 17, Flyway V1–V4, pgvector schema initialization, document persistence, conversation history, citations, and user isolation. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat calls, or the full upload-to-answer flow.
 
 ## Remaining
 - [ ] Add Maven Wrapper.
@@ -55,8 +62,8 @@ GitHub Actions run 52 proves the backend compiled and all 9 tests passed with no
 - [ ] Add integration tests for PostgreSQL migrations, pgvector filters, and PDF-to-embedding ingestion.
 - [ ] Add auth hardening needed for production (email verification, password reset, rate limiting, refresh-token lifecycle).
 - [ ] Add controlled tool calling and confirmation.
-- [ ] Add conversation persistence and restore chat history across sessions.
+
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 2 — PDF ingestion slice authored: upload validation, page-aware extraction, chunking, relational persistence, and local storage. GitHub Actions run 13 passed for the backend changes on commit `1283f7bc3026a876d63f9600e25be527fa5e596b` (6 tests, 0 failures). Local PostgreSQL/Flyway/upload runtime verification remains outstanding; upload is disabled by default pending authorization.
+Milestone 7 — Persistent, user-owned conversation history is implemented end to end. Backend CI run 67 passed all 11 tests on commit `5d411a990516a1ac86a62de503ca74f691986109`. Frontend supports listing and restoring conversations; the latest frontend CI result is recorded once its build completes. Local Compose/app startup and live OpenAI verification remain outstanding.
