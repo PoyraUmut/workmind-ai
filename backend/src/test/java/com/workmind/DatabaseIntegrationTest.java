@@ -3,6 +3,7 @@ package com.workmind;
 import com.workmind.document.infrastructure.DocumentRepository;
 import com.workmind.chat.api.ChatResponse;
 import com.workmind.chat.infrastructure.ConversationRepository;
+import com.workmind.tool.DocumentLibraryTools;
 import org.springframework.web.server.ResponseStatusException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -114,6 +115,10 @@ class DatabaseIntegrationTest {
                 String.class,
                 documentId
         )).isEqualTo("INDEXED");
+        assertThat(new DocumentLibraryTools(organizationId, documentRepository)
+                .listIndexedCompanyDocuments())
+                .extracting("id")
+                .containsExactly(documentId);
     }
     @Test
     void persistsConversationHistoryAndEnforcesUserOwnership() {
