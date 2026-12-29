@@ -24,6 +24,7 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - Container CI run 9 passed Compose validation, image builds, PostgreSQL/backend/frontend startup, backend health, and frontend response on commit 954b70886b33601039f2322a9c8f7fdc305cf660.
 - RAG evaluation fixture/rubric exists; no live-model benchmark has been run.
 - OpenAPI/Swagger UI dependency 2.10.3 has been added for the Spring Boot 3.5 line. Swagger/OpenAPI routes are permitted in SecurityConfiguration. Backend CI run 92 passed all 14 tests (0 failures, 0 skips), and Container CI run 11 passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit 39af051803adfd5cf6517659ffe05bffe855e5d9.
+- DocumentIngestionServiceTest now generates a real one-page PDF with PDFBox and verifies extracted page text is handed to relational persistence and the embedding index adapter. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit 42d6d09abd1974a0a62224ce6615ff28f1344885. The embedding adapter itself is mocked in this unit test; live OpenAI/pgvector integration remains unverified.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
