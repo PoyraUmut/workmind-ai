@@ -12,6 +12,7 @@ Last updated: 2026-12-29
 - [x] Controller tests authored for valid, blank, and oversized messages.
 - [x] Java 21 GitHub Actions backend test workflow added.
 - [x] Backend Maven build and controller tests passed in GitHub Actions on commit `5b19d2440c2dd2005af4566e03fd2ff51cda4ca1`.
+- [x] PDF ingestion and chunker tests passed in GitHub Actions run 13 on commit `1283f7bc3026a876d63f9600e25be527fa5e596b` (6 tests total, 0 failures).
 - [x] Local PostgreSQL 17 + pgvector Docker Compose service added.
 - [x] Database initialization script enables the pgvector extension.
 - [x] PostgreSQL JDBC persistence and Flyway migration support added.
@@ -40,4 +41,4 @@ The GitHub Actions result proves the backend compiled and the authored controlle
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 2 — PDF ingestion slice authored: upload validation, page-aware extraction, chunking, relational persistence, and local storage. CI verification for the new backend changes is pending. Local PostgreSQL/Flyway/upload runtime verification remains outstanding; upload is disabled by default pending authorization.
+Milestone 2 — PDF ingestion slice authored: upload validation, page-aware extraction, chunking, relational persistence, and local storage. GitHub Actions run 13 passed for the backend changes on commit `1283f7bc3026a876d63f9600e25be527fa5e596b` (6 tests, 0 failures). Local PostgreSQL/Flyway/upload runtime verification remains outstanding; upload is disabled by default pending authorization.
