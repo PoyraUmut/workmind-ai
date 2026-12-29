@@ -20,7 +20,7 @@ Generate embeddings, store vectors in pgvector, retrieve with metadata and permi
 Implement a focused user/organization model and enforce document access in backend queries. Test cross-user and cross-organization isolation.
 
 ## M5 — Controlled tools
-Start with allow-listed read-only tools. Validate arguments and authorize every call in application code. Require explicit confirmation and idempotency for side effects. Audit minimal outcomes.
+Start with allow-listed read-only tools. Validate arguments and authorize every call in application code. Require explicit confirmation and idempotency for side effects. Audit minimal outcomes. The portfolio leave workflow stops at user-confirmed submission; manager approval is outside the demo scope.
 
 ## M6 — Reliability
 Persist conversations, bound context and retention, add timeouts/rate limits/safe retries, cost/token tracking, prompt-injection defenses, and repeatable evaluation.
@@ -29,4 +29,4 @@ Persist conversations, bound context and retention, add timeouts/rate limits/saf
 React UI, responsive and accessible states, Docker Compose, OpenAPI, CI, deployment guide, screenshots, architecture explanation, and verified test results.
 
 ## Prioritization
-Deliver complete vertical slices. Keep the first release focused on company-document Q&A and a small set of safe tools. Avoid unrelated HR/CRM modules and speculative infrastructure.
+Deliver complete vertical slices. Keep the first release focused on company-document Q&A and a small set of safe tools. Avoid unrelated HR/CRM modules, manager approval features, and speculative infrastructure.
