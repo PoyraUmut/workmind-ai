@@ -21,3 +21,6 @@ Do not introduce microservices without a demonstrated requirement.
 
 ## 2026-12-29 — First chat provider
 Use Spring AI's OpenAI starter behind ChatClient. Provider credentials are injected through `OPENAI_API_KEY`; no secret is committed.
+
+## 2026-12-29 — Initial organization authentication
+Use self-service organization registration with one initial Owner, BCrypt password hashes, and short-lived HS256 JWTs. Derive organization scope only from a verified token claim. This is sufficient for the portfolio MVP; email verification, refresh tokens, password reset, rate limiting, and external identity providers remain out of scope until needed.
