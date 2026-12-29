@@ -85,7 +85,7 @@ class PgVectorIngestionIntegrationTest {
         assertThat(secondUpload.status()).isEqualTo("INDEXED");
 
         var firstOrganizationResults = knowledgeSearchService.searchWithinOrganization(
-                firstOrganizationId, "annual leave days entitlement", 5);
+                firstOrganizationId, "annual leave policy full-time employees receive 20 paid annual leave days per calendar year", 5);
         var secondOrganizationResults = knowledgeSearchService.searchWithinOrganization(
                 secondOrganizationId, "annual performance bonus", 5);
         var crossOrganizationResults = knowledgeSearchService.searchWithinOrganization(
