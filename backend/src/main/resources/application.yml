@@ -1,6 +1,16 @@
 spring:
   application:
     name: workmind-ai
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/workmind}
+    username: ${POSTGRES_USER:workmind}
+    password: ${POSTGRES_PASSWORD:local-workmind-password}
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
   ai:
     openai:
       api-key: ${OPENAI_API_KEY:missing-api-key}
@@ -21,3 +31,8 @@ management:
       probes:
         enabled: true
 
+
+workmind:
+  documents:
+    storage-location: ${DOCUMENT_STORAGE_LOCATION:./data/documents}
+    max-file-size: 10485760
