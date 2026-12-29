@@ -1,6 +1,7 @@
 package com.workmind.chat.application;
 
 import com.workmind.chat.api.ChatResponse;
+import com.workmind.ai.application.AiUsageMetrics;
 import com.workmind.chat.infrastructure.ConversationRepository;
 import com.workmind.chat.infrastructure.ConversationRepository.ContextMessage;
 import com.workmind.knowledge.application.KnowledgeSearchService;
@@ -34,6 +35,7 @@ public class ChatService {
             """;
 
     private final ChatClient chatClient;
+    private final AiUsageMetrics aiUsageMetrics;
     private final KnowledgeSearchService knowledgeSearchService;
     private final ConversationRepository conversationRepository;
     private final DocumentRepository documentRepository;
@@ -41,8 +43,9 @@ public class ChatService {
 
     public ChatService(ChatClient.Builder chatClientBuilder, KnowledgeSearchService knowledgeSearchService,
                        ConversationRepository conversationRepository, DocumentRepository documentRepository,
-                       LeaveRequestWorkflowService leaveRequestWorkflowService) {
+                       LeaveRequestWorkflowService leaveRequestWorkflowService, AiUsageMetrics aiUsageMetrics) {
         this.chatClient = chatClientBuilder.build();
+        this.aiUsageMetrics = aiUsageMetrics;
         this.knowledgeSearchService = knowledgeSearchService;
         this.conversationRepository = conversationRepository;
         this.documentRepository = documentRepository;
@@ -75,14 +78,27 @@ public class ChatService {
                 .reduce((left, right) -> left + "\n\n" + right)
                 .orElse("No relevant document excerpts were retrieved for this question.");
 
-        String answer = chatClient.prompt()
+        long startedAt = System.nanoTime();
+        org.springframework.ai.chat.model.ChatResponse modelResponse = chatClient.prompt()
                 .tools(new DocumentLibraryTools(organizationId, documentRepository),
                         new LeaveRequestTools(organizationId, userId, conversationId, leaveRequestWorkflowService))
                 .system(SYSTEM_PROMPT + "\n\nConversation history (for reference resolution only):\n"
                         + historyText + "\n\nCompany document excerpts:\n" + context)
                 .user(message)
                 .call()
-                .content();
+                .chatResponse();
+
+        var responseMetadata = modelResponse == null ? null : modelResponse.getMetadata();
+        var usage = responseMetadata == null ? null : responseMetadata.getUsage();
+        aiUsageMetrics.record(
+                responseMetadata == null ? null : responseMetadata.getModel(),
+                usage == null ? null : usage.getPromptTokens(),
+                usage == null ? null : usage.getCompletionTokens(),
+                usage == null ? null : usage.getTotalTokens(),
+                System.nanoTime() - startedAt);
+        String answer = modelResponse == null || modelResponse.getResult() == null
+                ? null
+                : modelResponse.getResult().getOutput().getText();
 
         if (answer == null || answer.isBlank()) {
             throw new IllegalStateException("The AI provider returned an empty response");
