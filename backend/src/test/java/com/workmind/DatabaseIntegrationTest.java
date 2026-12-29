@@ -4,6 +4,7 @@ import com.workmind.document.infrastructure.DocumentRepository;
 import com.workmind.chat.api.ChatResponse;
 import com.workmind.chat.infrastructure.ConversationRepository;
 import com.workmind.tool.DocumentLibraryTools;
+import com.workmind.tool.application.LeaveRequestWorkflowService;
 import org.springframework.web.server.ResponseStatusException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.OffsetDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,6 +41,9 @@ class DatabaseIntegrationTest {
 
     @Autowired
     private ConversationRepository conversationRepository;
+
+    @Autowired
+    private LeaveRequestWorkflowService leaveRequestWorkflowService;
 
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
@@ -157,6 +162,44 @@ class DatabaseIntegrationTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(() ->
                         conversationRepository.findMessages(conversationId, organizationId, otherUserId))
                 .isInstanceOf(ResponseStatusException.class);
+    }
+
+    @Test
+    void leaveRequestIsOnlySubmittedAfterOwnerConfirmsAndConfirmationIsIdempotent() {
+        UUID organizationId = UUID.randomUUID();
+        UUID ownerId = UUID.randomUUID();
+        UUID otherUserId = UUID.randomUUID();
+        OffsetDateTime now = OffsetDateTime.now();
+        jdbcTemplate.update("INSERT INTO organizations (id, name, created_at) VALUES (?, ?, ?)",
+                organizationId, "Leave Workflow Org", now);
+        jdbcTemplate.update("""
+                INSERT INTO app_users (id, organization_id, full_name, email, password_hash, role, created_at)
+                VALUES (?, ?, ?, ?, ?, 'OWNER', ?), (?, ?, ?, ?, ?, 'ADMIN', ?)
+                """, ownerId, organizationId, "Owner", ownerId + "@example.test", "hash", now,
+                otherUserId, organizationId, "Other User", otherUserId + "@example.test", "hash", now);
+        UUID conversationId = conversationRepository.createOrValidate(
+                null, organizationId, ownerId, "Please prepare a leave request");
+
+        LocalDate start = LocalDate.now().plusDays(10);
+        LocalDate end = start.plusDays(2);
+        var draft = leaveRequestWorkflowService.prepare(
+                organizationId, ownerId, conversationId, start.toString(), end.toString(), "Family event");
+
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM leave_requests", Integer.class)).isZero();
+        assertThat(leaveRequestWorkflowService.findPending(organizationId, ownerId))
+                .extracting("id")
+                .containsExactly(draft.id());
+        org.assertj.core.api.Assertions.assertThatThrownBy(() ->
+                        leaveRequestWorkflowService.confirm(draft.id(), organizationId, otherUserId))
+                .isInstanceOf(ResponseStatusException.class);
+
+        var submitted = leaveRequestWorkflowService.confirm(draft.id(), organizationId, ownerId);
+        var repeatedConfirmation = leaveRequestWorkflowService.confirm(draft.id(), organizationId, ownerId);
+
+        assertThat(submitted.status()).isEqualTo("SUBMITTED");
+        assertThat(repeatedConfirmation.id()).isEqualTo(submitted.id());
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM leave_requests", Integer.class)).isEqualTo(1);
+        assertThat(leaveRequestWorkflowService.findPending(organizationId, ownerId)).isEmpty();
     }
 
 }
