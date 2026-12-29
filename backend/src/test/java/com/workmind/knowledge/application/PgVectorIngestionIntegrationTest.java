@@ -12,6 +12,8 @@ import org.springframework.ai.embedding.Embedding;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;
+import org.springframework.ai.vectorstore.SearchRequest;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -56,6 +58,9 @@ class PgVectorIngestionIntegrationTest {
     @Autowired
     private KnowledgeSearchService knowledgeSearchService;
 
+    @Autowired
+    private VectorStore vectorStore;
+
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
@@ -83,6 +88,15 @@ class PgVectorIngestionIntegrationTest {
 
         assertThat(firstUpload.status()).isEqualTo("INDEXED");
         assertThat(secondUpload.status()).isEqualTo("INDEXED");
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM vector_store", Integer.class)).isEqualTo(2);
+        String firstVectorMetadata = jdbcTemplate.queryForObject(
+                "SELECT metadata::text FROM vector_store WHERE metadata ->> 'document_id' = ?",
+                String.class, firstUpload.id().toString());
+        assertThat(firstVectorMetadata).contains(firstOrganizationId.toString());
+        assertThat(vectorStore.similaritySearch(SearchRequest.builder()
+                .query("annual leave policy full-time employees receive 20 paid annual leave days per calendar year")
+                .topK(5)
+                .build())).isNotEmpty();
 
         var firstOrganizationResults = knowledgeSearchService.searchWithinOrganization(
                 firstOrganizationId, "annual leave policy full-time employees receive 20 paid annual leave days per calendar year", 5);
