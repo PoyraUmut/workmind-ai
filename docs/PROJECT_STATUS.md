@@ -14,6 +14,11 @@ Last updated: 2026-12-29
 - [x] Backend Maven build and controller tests passed in GitHub Actions on commit `5b19d2440c2dd2005af4566e03fd2ff51cda4ca1`.
 - [x] Local PostgreSQL 17 + pgvector Docker Compose service added.
 - [x] Database initialization script enables the pgvector extension.
+- [x] PostgreSQL JDBC persistence and Flyway migration support added.
+- [x] PDF upload validation and page-aware PDFBox text extraction authored.
+- [x] Bounded overlapping chunking and chunk unit tests authored.
+- [x] Document metadata and page-aware chunks persisted in PostgreSQL.
+- [x] Local filesystem document storage adapter added; upload disabled by default until authorization exists.
 
 ## Runtime verification still needed
 - [ ] Spring application startup verified.
@@ -26,13 +31,13 @@ The GitHub Actions result proves the backend compiled and the authored controlle
 
 ## Remaining
 - [ ] Add Maven Wrapper.
-- [ ] Connect backend persistence to PostgreSQL and add migrations.
-- [ ] Add document upload and ingestion.
-- [ ] Add embeddings, vector retrieval, and source citations.
+- [ ] Verify PostgreSQL/Flyway startup and PDF upload end-to-end in a local environment.
+- [ ] Add document access control and tenant-aware document ownership.
+- [ ] Add embeddings, pgvector storage/retrieval, and source citations.
 - [ ] Add identity and permission-aware retrieval.
 - [ ] Add controlled tool calling and confirmation.
 - [ ] Add conversation persistence and React UI.
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 1 — Initial LLM chat slice authored and backend build/tests verified in CI. Local runtime and live provider verification remain outstanding. PostgreSQL/pgvector infrastructure is authored but not yet run.
+Milestone 2 — PDF ingestion slice authored: upload validation, page-aware extraction, chunking, relational persistence, and local storage. CI verification for the new backend changes is pending. Local PostgreSQL/Flyway/upload runtime verification remains outstanding; upload is disabled by default pending authorization.
