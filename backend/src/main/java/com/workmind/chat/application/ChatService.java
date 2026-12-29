@@ -96,9 +96,10 @@ public class ChatService {
                 usage == null ? null : usage.getCompletionTokens(),
                 usage == null ? null : usage.getTotalTokens(),
                 System.nanoTime() - startedAt);
-        String answer = modelResponse == null || modelResponse.getResult() == null
+        var generation = modelResponse == null ? null : modelResponse.getResult();
+        String answer = generation == null || generation.getOutput() == null
                 ? null
-                : modelResponse.getResult().getOutput().getText();
+                : generation.getOutput().getText();
 
         if (answer == null || answer.isBlank()) {
             throw new IllegalStateException("The AI provider returned an empty response");
