@@ -19,7 +19,7 @@ Last updated: 2026-12-30
 - [x] RAG evaluation starter cases and evaluation rubric documented. These are fixtures, not measured live-model results.
 - [x] OpenAPI/Swagger UI dependency 2.10.3 added for Spring Boot 3.5 compatibility; documentation routes are permitted by the stateless security filter chain. Backend CI run 92 passed all 14 tests (0 failures, 0 skips); Container CI run 11 passed full Compose startup and HTTP smoke checks on commit `39af051803adfd5cf6517659ffe05bffe855e5d9`.
 - [x] Document ingestion unit tests now exercise PDFBox page-aware extraction, chunk persistence handoff, and embedding-index handoff with controlled dependencies. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit `42d6d09abd1974a0a62224ce6615ff28f1344885`.
-- [x] Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and wrapper properties pinned to Maven 3.9.16. The wrapper itself ran the full backend test suite successfully: 16 tests, 0 failures, 0 skips, in GitHub Actions run [52615519475](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615519475).
+- [x] Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and wrapper properties pinned to Maven 3.9.16. The wrapper itself ran the backend suite successfully: 16 tests, 0 failures, 0 skips, in GitHub Actions run [52615519475](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615519475). Regular Backend CI also uses the wrapper and passed 17 tests with 0 failures and 1 intentionally skipped live evaluation in run [52615989415](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615989415).
 
 ## Runtime verification still required
 
@@ -33,7 +33,7 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Remaining work
 
-- [x] Switch the regular Backend CI workflow to the committed Maven Wrapper. The workflow is awaiting verification on its first wrapper-based run.
+- [x] Switch the regular Backend CI workflow to the committed Maven Wrapper. The first wrapper-based Backend CI run [52615989415](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615989415) passed: 17 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
 - [x] Add a synthetic fictional policy corpus and an opt-in live RAG evaluation test with a two-question cap, 300-token chat output limit, and no real customer data. It is skipped in normal CI unless `WORKMIND_LIVE_EVAL=true`; live provider execution remains unverified.
 - [ ] Verify the opt-in live RAG evaluation test in a controlled local environment with Docker and an API key. Add deterministic pgvector integration coverage with test embeddings if useful; the live runner currently exercises the real provider path.
 - [ ] Decide whether manager approval/rejection is needed for the portfolio workflow; it is not implemented.
