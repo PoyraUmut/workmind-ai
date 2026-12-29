@@ -7,6 +7,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/api/v1/chat", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -19,7 +23,9 @@ public class ChatController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ChatResponse chat(@Valid @RequestBody ChatRequest request) {
-        return new ChatResponse(chatService.reply(request.message()));
+    public ChatResponse chat(@Valid @RequestBody ChatRequest request,
+                             @AuthenticationPrincipal Jwt jwt) {
+        UUID organizationId = UUID.fromString(jwt.getClaimAsString("organization_id"));
+        return chatService.reply(request.message(), organizationId);
     }
 }
