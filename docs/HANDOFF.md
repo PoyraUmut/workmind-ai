@@ -18,8 +18,9 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - PostgreSQL 17 + pgvector Docker Compose service and extension initialization script are present but have not been run.
 - PDF upload/ingestion slice is authored: PDF validation, PDFBox page extraction, 1,200-character overlapping chunks, Flyway schema, JDBC persistence, and local filesystem storage.
 - GitHub Actions run 13 passed on commit `1283f7bc3026a876d63f9600e25be527fa5e596b`; 6 tests passed with 0 failures (3 chunker + 3 chat controller).
-- Upload is disabled by default until authentication and document-level authorization are implemented. Do not expose it publicly.
-- Spring application startup and live OpenAI provider request are not verified.
+- Upload is disabled by default. It now requires a verified Owner/Admin JWT and stores organization/uploader ownership; documents are shared organization-wide. Keep disabled until local runtime verification and a security review.
+- Organization registration/login, HS256 JWT authentication, Owner/Admin upload authorization, organization-scoped retrieval, and cited RAG chat are implemented.
+- GitHub Actions run 48 passed on commit `086c48516acb265ef6ac6c4b7a28a90985b6925a`; all 7 tests passed. No local Spring/PostgreSQL startup or live OpenAI call is verified.
 - No user-side action currently blocks further repository work.
 
 ## Immediate next actions
@@ -33,7 +34,15 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 8. Update status and this handoff after meaningful milestones.
 
 ## Local-only tasks
-When local validation is necessary, provide one consolidated checklist for JDK/Maven, Docker, environment variables, startup, tests, and provider setup. Record those tasks here before asking the user. Never ask for a secret to be pasted into chat.
+When the user has PC access, run one consolidated verification pass:
+1. Copy `.env.example` to `.env`; set real `OPENAI_API_KEY`, a strong `JWT_SECRET`, and `DOCUMENT_UPLOAD_ENABLED=true` for local testing only.
+2. Run `docker compose up -d postgres` and confirm the container is healthy.
+3. Run `mvn -f backend/pom.xml test`.
+4. Run `mvn -f backend/pom.xml spring-boot:run` and confirm Flyway migrations and PgVectorStore initialization complete.
+5. Register an organization, log in, upload a small text-based PDF, confirm status `INDEXED`, then ask a question whose answer is in that PDF and verify citation filename/page.
+6. Confirm an unauthenticated chat request is rejected and a user from another organization cannot retrieve the document.
+
+Record OS and Java/Maven/Docker versions and pass/fail outcomes. Never ask for a secret to be pasted into chat.
 
 ## Progress reporting
 Report evidence-based progress at meaningful milestones. Separate repository work from runtime behavior that still needs local verification.
