@@ -16,9 +16,9 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Implemented: React + TypeScript workspace UI for registration/login, PDF upload, cited chat, conversation history, and pending leave confirmation.
 - Conversation history is stored in PostgreSQL with normalized citations. A user can list and restore only their own conversations. Follow-up context is limited to the last 10 messages and 8,000 characters.
 - Read-only AI tool: listIndexedCompanyDocuments. It is attached per chat request and receives the organization ID from the verified JWT; the model cannot choose a tenant.
-- Write-workflow tool: prepareLeaveRequest. It creates a pending draft with a 10-minute expiry and never submits the request. The authenticated user must explicitly confirm through POST /api/v1/leave-requests/{id}/confirm. A cancel endpoint is also available. Confirmation is ownership-checked, transactional, and idempotent.
+- Write-workflow tool: prepareLeaveRequest. It creates a pending draft with a 10-minute expiry and never submits the request. The authenticated user must explicitly confirm through POST /api/v1/leave-requests/{id}/confirm. A cancel endpoint is also available. Repeated draft preparation with identical details in one conversation reuses the existing unexpired draft. Confirmation is ownership-checked, transactional, and idempotent.
 - Leave requests are stored with status SUBMITTED; manager approval/rejection and notifications are not implemented.
-- Backend CI run 82 passed all 12 tests (0 failures, 0 skips) on commit cf9e386e02abfc042923f529afb3b470d290af67.
+- Backend CI run 84 passed all 12 tests (0 failures, 0 skips) on commit ff2efc31a83475fa9af01c4475d1f1ea084134e2.
 - Frontend CI run 14 passed TypeScript checks and the Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
 - PostgreSQL Testcontainers CI verifies Flyway migrations through V5, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
 - No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
@@ -32,7 +32,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 
 ## Local-only tasks
 When the user has PC access, run one consolidated verification pass:
-1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. Never commit .env or share secrets in chat.
+1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. This flag is mapped through application.yml. Never commit .env or share secrets in chat.
 2. Run docker compose up -d postgres and confirm the container is healthy.
 3. Run mvn -f backend/pom.xml test (includes PostgreSQL Testcontainers integration tests).
 4. Run mvn -f backend/pom.xml spring-boot:run and confirm Flyway V1–V5 and PgVectorStore initialization complete.
