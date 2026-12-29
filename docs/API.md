@@ -46,7 +46,7 @@ Organization and user scope are taken from verified token claims, never from mod
 
 ## AI usage metrics
 
-When the chat provider returns usage metadata, WorkMind records aggregate chat-completion counts, latency, and prompt/completion/total token counters tagged by model. These process-local metrics reset when the application restarts. Embedding calls are not currently included. The metrics do not contain prompts, answers, document content, user IDs, or organization IDs. Query the authenticated Actuator metrics endpoints listed above. These are token metrics, not currency estimates; model pricing is deliberately not hardcoded.
+When the chat provider returns usage metadata, WorkMind records aggregate chat-completion counts, latency, and prompt/completion/total token counters tagged by model. These process-local metrics reset when the application restarts. Embedding calls are not currently included. The metrics do not contain prompts, answers, document content, user IDs, or organization IDs. Query the authenticated Actuator metrics endpoints listed above. For a token category, filter with a tag such as `/actuator/metrics/workmind.ai.tokens?tag=type:prompt`. These are token metrics, not currency estimates; model pricing is deliberately not hardcoded.
 
 ## Production note
 
