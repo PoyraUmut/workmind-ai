@@ -40,11 +40,11 @@ For a complete local container run, copy .env.example to .env and set a real OPE
 
 Build and start PostgreSQL, backend, and frontend:
 
-\`\`\`bash
+```bash
 docker compose up -d --build
 docker compose ps
 docker compose logs -f backend
-\`\`\`
+```
 
 Open the frontend at http://localhost:3000. The Nginx container proxies /api and /actuator requests to the backend service. The backend is also exposed at http://localhost:8080, and PostgreSQL at localhost:5432.
 
