@@ -1,7 +1,7 @@
 # AI Design
 
 ## LLM
-Use Spring AI ChatClient behind an application service. Externalize provider configuration. Centralize system prompts/templates. Bound input and context, set timeouts, map provider errors safely, and avoid logging private prompts/documents or secrets. Track model, latency, tokens, and estimated cost when available.
+Use Spring AI ChatClient behind an application service. Externalize provider configuration. Centralize system prompts/templates. Bound input and context, set timeouts, map provider errors safely, and avoid logging private prompts/documents or secrets. Track model, latency, prompt/completion/total token counts when provider usage metadata is available. Expose aggregate Micrometer metrics through authenticated Actuator endpoints; do not log prompts, answers, or retrieved document text. Do not hardcode model prices because provider pricing changes; calculate estimates outside the request path using the actual model and current published pricing.
 
 ## RAG pipeline
 1. Validate file type and size.
