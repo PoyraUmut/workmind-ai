@@ -3,9 +3,12 @@ package com.workmind.chat.api;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.UUID;
+
 public record ChatRequest(
         @NotBlank
         @Size(max = 4000)
-        String message
+        String message,
+        UUID conversationId
 ) {
 }
