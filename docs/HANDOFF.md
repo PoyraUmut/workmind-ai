@@ -26,12 +26,14 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - OpenAPI/Swagger UI dependency 2.10.3 has been added for the Spring Boot 3.5 line. Swagger/OpenAPI routes are permitted in SecurityConfiguration. Backend CI run 92 passed all 14 tests (0 failures, 0 skips), and Container CI run 11 passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP smoke checks on commit 39af051803adfd5cf6517659ffe05bffe855e5d9.
 - DocumentIngestionServiceTest now generates a real one-page PDF with PDFBox and verifies extracted page text is handed to relational persistence and the embedding index adapter. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit 42d6d09abd1974a0a62224ce6615ff28f1344885. The embedding adapter itself is mocked in this unit test; live OpenAI/pgvector integration remains unverified.
 - Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and `backend/.mvn/wrapper/maven-wrapper.properties`, pinned to Maven 3.9.16. GitHub Actions executed the wrapper and passed all 16 backend tests (0 failures, 0 skips) in run 52615519475. The one-time bootstrap workflow removed itself after committing the generated files.
+- Added `backend/src/test/resources/evaluation/synthetic-policy-corpus.txt` and `LiveRagEvaluationTest`. It is gated by `WORKMIND_LIVE_EVAL=true`, uses one generated one-page synthetic PDF, makes two fixed chat requests, caps chat output at 300 tokens, and requires Docker plus `OPENAI_API_KEY`. It tests a cited answer, embedded prompt-injection resistance, and abstention. It has not been run with a real API key.
+- Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`; its first wrapper-based run is in progress/awaiting verification.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
-1. Update regular Backend CI to run `./mvnw -B -ntp test` from `backend/`, then verify the workflow.
-2. Add a small synthetic policy corpus and a live/opt-in evaluation runner with a strict two-question cap and explicit cost safeguards; keep normal CI deterministic.
-3. Add an opt-in end-to-end ingestion/retrieval integration test using PostgreSQL/pgvector and deterministic test embeddings; reserve real OpenAI calls for the explicitly enabled live evaluation.
+1. Verify the first regular Backend CI run using the committed Maven Wrapper. If it fails, inspect logs and fix the wrapper invocation.
+2. When a safe local API key and Docker are available, run the opt-in synthetic RAG evaluation exactly as documented in `docs/EVALUATION.md`; record actual pass/fail and provider usage without storing secrets.
+3. Add deterministic pgvector integration coverage with test embeddings only if it closes a real gap not already covered by Testcontainers and the live evaluation.
 4. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
 
 ## Local-only verification
