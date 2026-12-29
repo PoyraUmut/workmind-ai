@@ -119,6 +119,10 @@ Messages must be non-blank and at most 4,000 characters. Chat requires a Bearer 
 ## Health
 Spring Boot Actuator exposes `/actuator/health`.
 
+## Live RAG evaluation
+
+An opt-in synthetic evaluation is documented in `docs/EVALUATION.md`. It requires Docker and a locally supplied `OPENAI_API_KEY`; it is deliberately excluded from normal CI and uses two fixed questions with a 300-token chat output cap. Do not run it against real customer documents.
+
 ## Verification record
 No local command has been executed in the user's environment. Record OS and Java/Maven/Docker versions, commands, and pass/fail outcomes after validation.
 
