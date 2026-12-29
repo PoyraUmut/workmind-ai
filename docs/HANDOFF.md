@@ -21,19 +21,20 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - Backend CI run 84 passed all 12 tests (0 failures, 0 skips) on commit ff2efc31a83475fa9af01c4475d1f1ea084134e2.
 - Frontend CI run 14 passed TypeScript checks and the Vite production build on commit 6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7.
 - PostgreSQL Testcontainers CI verifies Flyway migrations through V5, pgvector initialization, document persistence, conversation history/citations, user isolation, and the leave-request confirmation workflow.
-- No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
+- Backend and frontend Dockerfiles plus a full-stack Compose definition are present. Nginx proxies API requests to Spring Boot; PostgreSQL and local document storage use persistent volumes.
+- Container CI run 2 is validating Compose and building both images. No local Docker Compose startup, browser-to-backend flow, or live OpenAI chat/embedding/tool call is verified. Upload remains disabled by default until local verification.
 
 ## Immediate next actions
 1. Add Maven Wrapper and use it consistently in CI and setup docs.
 2. Add evaluation fixtures for retrieval relevance, citation correctness, abstention, and prompt-injection resilience.
 3. Add finer document-level ACLs only if the product needs private documents within an organization.
 4. Decide whether manager approval/rejection is worth implementing for the portfolio; do not imply it already exists.
-5. Add deployment and operational safeguards, then run the consolidated local verification below.
+5. Container images are local-run ready but not a production deployment. Add TLS/reverse-proxy, object storage, backups, monitoring, and deployment secrets before public hosting. Then run the consolidated local verification below.
 
 ## Local-only tasks
 When the user has PC access, run one consolidated verification pass:
 1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. This flag is mapped through application.yml. Never commit .env or share secrets in chat.
-2. Run docker compose up -d postgres and confirm the container is healthy.
+2. For the complete container workflow, run docker compose up -d --build and open http://localhost:3000. Alternatively, run docker compose up -d postgres and start backend/frontend separately.
 3. Run mvn -f backend/pom.xml test (includes PostgreSQL Testcontainers integration tests).
 4. Run mvn -f backend/pom.xml spring-boot:run and confirm Flyway V1–V5 and PgVectorStore initialization complete.
 5. In a second terminal, run cd frontend && npm install && npm run dev, then open http://localhost:5173.
