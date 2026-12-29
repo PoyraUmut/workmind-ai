@@ -18,7 +18,8 @@ Important variables:
 - `SERVER_PORT`: defaults to `8080`
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`: local database settings
 - `DOCUMENT_STORAGE_LOCATION`: local document file storage directory
-- `DOCUMENT_UPLOAD_ENABLED`: defaults to `false`; set to `true` only for local development until authentication and document permissions are implemented
+- `DOCUMENT_UPLOAD_ENABLED`: defaults to `false`; set to `true` only for local development
+- `JWT_SECRET`: HMAC signing secret, at least 32 bytes; replace the example value with a random secret outside local development
 
 The committed `.env.example` contains placeholders only. The Compose password fallback is for local development, not production.
 
@@ -41,6 +42,21 @@ mvn -f backend/pom.xml spring-boot:run
 ```
 
 The Maven Wrapper will be added so contributors can build without separately installing Maven.
+
+## Authentication
+
+Create an organization and its first Owner account:
+
+```http
+POST /api/v1/auth/register
+Content-Type: application/json
+
+{"organizationName":"Example Company","fullName":"Admin User","email":"admin@example.com","password":"use-a-long-password"}
+```
+
+The response contains a one-hour Bearer access token. Login uses `POST /api/v1/auth/login` with `email` and `password`. Send the token as `Authorization: Bearer <token>` to chat and document endpoints. Document uploads are restricted to the Owner/Admin role; chat retrieval is scoped to the organization claim in the verified JWT.
+
+This is a portfolio-grade initial authentication slice, not a production identity platform: email verification, password reset, refresh tokens, rate limiting, account lockout, and external identity-provider integration are not implemented. Use a strong random `JWT_SECRET` and do not deploy with the committed local fallback secret.
 
 ## PDF document ingestion
 
