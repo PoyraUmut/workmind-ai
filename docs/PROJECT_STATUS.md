@@ -53,11 +53,13 @@ Last updated: 2026-12-29
 - [x] Confirmation verifies organization and user ownership, locks the pending row, creates the leave request transactionally, and is idempotent for repeated confirmation.
 - [x] Leave date/reason validation and confirmation-only submission are covered by PostgreSQL Testcontainers integration tests.
 - [x] Backend CI run 82 passed all 12 tests (0 failures, 0 skips) on commit `cf9e386e02abfc042923f529afb3b470d290af67`.
-- [x] Repeated preparation of the same leave draft in the same conversation reuses the existing unexpired pending draft instead of creating duplicates; Backend CI run 84 passed all 12 tests on commit `ff2efc31a83475fa9af01c4475d1f1ea084134e2`.
+- [x] Repeated preparation of the same leave draft in the same conversation reuses the existing unexpired pending draft; a PostgreSQL partial unique index makes this concurrency-safe.
+- [x] Flyway V6 adds a partial unique index preventing duplicate active leave drafts. Backend CI run 88 passed all 12 tests on commit `b66384967e4734627e13d24364c9c428d14d728a`.
 - [x] DOCUMENT_UPLOAD_ENABLED is now explicitly mapped to the Spring property that controls document uploads.
 - [x] Multi-stage backend and frontend Dockerfiles added; Nginx serves the React build and proxies API requests to Spring Boot.
 - [x] Docker Compose now defines PostgreSQL, backend, and frontend services with database health dependency and persistent database/document storage.
-- [x] Container CI workflow added to validate Compose configuration and build both images; run 2 is pending.
+- [x] Container CI run 3 successfully validated Compose configuration and built both backend and frontend images on commit `e3e7f74cd8b96db6aba2cfc2679844a96f939440`.
+- [x] Container CI workflow extended to start the complete Compose stack, verify backend health and frontend response, then clean up; run 7 is pending.
 - [x] React UI displays pending leave drafts and requires an explicit Confirm click before submission; users can cancel drafts.
 - [x] Frontend CI run 14 passed the TypeScript check and Vite production build on commit `6d5c51fe732f1d7e7be1f573ec61a5772c0f95c7`.
 
@@ -69,7 +71,7 @@ Last updated: 2026-12-29
 - [ ] Full PDF upload → embedding → organization-scoped retrieval → cited chat manually verified from the browser.
 - [ ] Frontend/backend browser flow manually verified locally.
 
-Backend CI run 84 proves the backend compiled and all 12 tests passed with no failures or skips. Testcontainers exercised PostgreSQL 17, Flyway V1–V5, pgvector schema initialization, document persistence, conversation history, citations, user isolation, and the confirmation-gated leave workflow. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat/tool calls, or the full browser workflow.
+Backend CI run 88 proves the backend compiled and all 12 tests passed with no failures or skips. Testcontainers exercised PostgreSQL 17, Flyway V1–V6, pgvector schema initialization, document persistence, conversation history, citations, user isolation, and the confirmation-gated leave workflow. CI does not prove the user's local Docker Compose workflow, live OpenAI embedding/chat/tool calls, or the full browser workflow.
 
 ## Remaining
 - [ ] Add Maven Wrapper.
@@ -82,4 +84,4 @@ Backend CI run 84 proves the backend compiled and all 12 tests passed with no fa
 - [ ] Add evaluation, operational safeguards, and deployment guide.
 
 ## Current milestone
-Milestone 10 — Read-only and confirmation-gated AI tools are implemented, and the application is containerized for local full-stack runs. Backend CI run 84 passed all 12 tests; Frontend CI run 14 passed the production build. Container CI run 2 is validating Compose and building both images. Local Compose/app startup, live OpenAI tool-call behavior, and full browser confirmation flow remain outstanding.
+Milestone 10 — Read-only and confirmation-gated AI tools are implemented, and the application is containerized for local full-stack runs. Backend CI run 88 passed all 12 tests; Frontend CI run 14 passed the production build; Container CI run 3 built both images. Container CI run 7 is smoke-testing the complete Compose stack. Local Compose/app startup, live OpenAI tool-call behavior, and full browser confirmation flow remain outstanding.
