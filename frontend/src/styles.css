@@ -81,6 +81,8 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .breadcrumb span { margin: 0 7px; color: #c1c8d1; }
 .topbar h1 { font-size: 20px; margin: 0; letter-spacing: -.6px; }
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
+.history-select { max-width: 190px; min-width: 130px; border: 1px solid #e4e9f0; border-radius: 8px; background: #fff; color: #718096; padding: 8px 9px; font-size: 10px; outline: none; }
+.history-select:focus { border-color: #bdc9f6; }
 .topbar-signout { border: 1px solid #e4e9f0; background: #fff; border-radius: 8px; color: #718096; padding: 8px 11px; font-size: 10px; font-weight: 700; }
 .topbar-signout:hover { color: #425ed1; border-color: #bdc9f6; }
 .topbar-status { display: flex; align-items: center; gap: 9px; font-size: 10px; color: #738196; background: #fff; border: 1px solid #e7ebf1; border-radius: 30px; padding: 9px 13px; }
