@@ -45,6 +45,9 @@ public class ChatService {
                 .map(item -> item.role() + ": " + item.content())
                 .reduce((left, right) -> left + "\n" + right)
                 .orElse("");
+        if (historyText.length() > 8000) {
+            historyText = historyText.substring(historyText.length() - 8000);
+        }
         String retrievalQuery = historyText.isBlank() ? message : historyText + "\nCurrent question: " + message;
         List<KnowledgeSource> sources = knowledgeSearchService.searchWithinOrganization(
                 organizationId, retrievalQuery, 5);
