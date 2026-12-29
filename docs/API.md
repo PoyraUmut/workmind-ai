@@ -43,4 +43,4 @@ Organization and user scope are taken from verified token claims, never from mod
 
 ## Production note
 
-The OpenAPI and Swagger UI routes are currently public for development convenience. Protect or disable them before public production deployment if the API schema should not be exposed. The application still requires production-grade identity controls, TLS, managed storage, backups, monitoring, and secret management before public hosting.
+The OpenAPI and Swagger UI routes are currently public for development convenience. Set `API_DOCS_ENABLED=false` to disable both routes before public production deployment if the API schema should not be exposed. The application still requires production-grade identity controls, TLS, managed storage, backups, monitoring, and secret management before public hosting.
