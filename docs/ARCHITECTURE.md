@@ -1,0 +1,30 @@
+# Architecture
+
+## Style
+Modular monolith: one Spring Boot deployable with clear internal module boundaries. No microservices unless a concrete requirement emerges.
+
+## Target stack
+Java 21; Spring Boot 3.x; compatible Spring AI 1.x; PostgreSQL with pgvector; React; Docker Compose; JUnit 5 and Testcontainers. Verify official compatibility before pinning versions. Do not combine Boot 3 with Spring AI releases requiring Boot 4.
+
+## Backend packages
+- `chat`: chat API and orchestration
+- `ai`: provider integration, prompts, model adapters, token/cost policy
+- `document`: upload, validation, extraction, ingestion lifecycle
+- `knowledge`: chunking, embeddings, vector retrieval, citations
+- `identity`: users, organizations, authentication, authorization
+- `tool`: tool definitions, argument validation, policy checks, confirmation
+- `common`: shared errors and cross-cutting primitives
+- `config`: framework/infrastructure configuration
+
+Keep controllers thin. Put use-case orchestration in application services. Use DTOs at API boundaries and repositories for persistence.
+
+## Data and retrieval
+PostgreSQL is the system of record. Store document metadata, chunks, conversations, and access relationships relationally; store vectors with pgvector. Apply organization and document permission filters in database retrieval before content reaches the model.
+
+Each chunk retains document ID, display name, page number when available, and chunk identity. Never fabricate citations or page numbers.
+
+## AI trust boundary
+The model proposes text or tool arguments; application code validates, authorizes, and executes. Documents, retrieved passages, user input, and model output are untrusted. Prompts are not access control.
+
+## API and testing
+Version APIs under `/api/v1`; validate inputs; return consistent errors without stack traces or provider secrets; document with OpenAPI. Use unit tests for deterministic rules, integration tests for persistence and boundaries, and a small number of critical end-to-end tests. Live LLM tests are opt-in and excluded from normal CI.
