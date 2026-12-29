@@ -47,7 +47,7 @@ public class DocumentIngestionService {
         this.uploadEnabled = uploadEnabled;
     }
 
-    public DocumentUploadResponse ingest(MultipartFile file) {
+    public DocumentUploadResponse ingest(MultipartFile file, UUID organizationId, UUID userId) {
         if (!uploadEnabled) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Document upload is not enabled.");
         }
@@ -88,7 +88,7 @@ public class DocumentIngestionService {
 
         String storedPath = documentStorage.store(id, bytes);
         try {
-            documentRepository.save(id, filename, storedPath, pageCount, chunks, OffsetDateTime.now());
+            documentRepository.save(id, organizationId, userId, filename, storedPath, pageCount, chunks, OffsetDateTime.now());
         } catch (RuntimeException exception) {
             documentStorage.delete(id);
             throw exception;
@@ -96,7 +96,7 @@ public class DocumentIngestionService {
 
         String status;
         try {
-            documentEmbeddingService.index(id, filename, chunks);
+            documentEmbeddingService.index(id, organizationId, filename, chunks);
             documentRepository.updateStatus(id, "INDEXED", OffsetDateTime.now());
             status = "INDEXED";
         } catch (RuntimeException exception) {
