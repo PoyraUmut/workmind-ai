@@ -18,8 +18,8 @@ public class KnowledgeSearchService {
     }
 
     public List<KnowledgeSource> searchWithinOrganization(UUID organizationId, String query, int topK) {
-        if (organizationId == null || query == null || query.isBlank() || query.length() > 2000) {
-            throw new IllegalArgumentException("An organization ID and a query of 1 to 2,000 characters are required.");
+        if (organizationId == null || query == null || query.isBlank() || query.length() > 4000) {
+            throw new IllegalArgumentException("An organization ID and a query of 1 to 4,000 characters are required.");
         }
         int resultLimit = Math.max(1, Math.min(topK, 10));
         String filter = "organization_id == '" + organizationId + "'";
