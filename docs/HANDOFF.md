@@ -17,6 +17,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - CI run 1 passed on commit `5b19d2440c2dd2005af4566e03fd2ff51cda4ca1`; backend compilation and the authored tests passed.
 - PostgreSQL 17 + pgvector Docker Compose service and extension initialization script are present but have not been run.
 - PDF upload/ingestion slice is authored: PDF validation, PDFBox page extraction, 1,200-character overlapping chunks, Flyway schema, JDBC persistence, and local filesystem storage.
+- GitHub Actions run 13 passed on commit `1283f7bc3026a876d63f9600e25be527fa5e596b`; 6 tests passed with 0 failures (3 chunker + 3 chat controller).
 - Upload is disabled by default until authentication and document-level authorization are implemented. Do not expose it publicly.
 - Spring application startup and live OpenAI provider request are not verified.
 - No user-side action currently blocks further repository work.
