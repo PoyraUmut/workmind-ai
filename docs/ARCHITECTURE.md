@@ -19,9 +19,9 @@ Java 21; Spring Boot 3.x; compatible Spring AI 1.x; PostgreSQL with pgvector; Re
 Keep controllers thin. Put use-case orchestration in application services. Use DTOs at API boundaries and repositories for persistence.
 
 ## Data and retrieval
-PostgreSQL is the system of record. Store document metadata, chunks, conversations, and access relationships relationally; store vectors with pgvector. Apply organization and document permission filters in database retrieval before content reaches the model.
+PostgreSQL is the system of record. Store document metadata, chunks, conversations, and access relationships relationally; store vectors with pgvector. Flyway owns schema evolution. The first document-ingestion slice uses JDBC for metadata/chunk persistence and a local filesystem storage adapter behind a dedicated component; production object storage must replace the local adapter before deployment. Apply organization and document permission filters in database retrieval before content reaches the model.
 
-Each chunk retains document ID, display name, page number when available, and chunk identity. Never fabricate citations or page numbers.
+Each chunk retains document ID, display name, page number when available, and chunk identity. Never fabricate citations or page numbers. PDF extraction is page-aware; chunking is bounded and uses a small overlap. The initial upload endpoint is disabled by default until identity and document-level authorization are implemented.
 
 ## AI trust boundary
 The model proposes text or tool arguments; application code validates, authorizes, and executes. Documents, retrieved passages, user input, and model output are untrusted. Prompts are not access control.
