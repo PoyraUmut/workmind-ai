@@ -76,10 +76,10 @@ Request:
 
 Response:
 ```json
-{"answer":"..."}
+{"answer":"...","citations":[{"sourceId":"S1","documentId":"...","filename":"policy.pdf","pageNumber":2}]}
 ```
 
-Messages must be non-blank and at most 4,000 characters. The API returns a generic provider error response rather than exposing provider exception details.
+Messages must be non-blank and at most 4,000 characters. Chat requires a Bearer JWT and searches only the authenticated organization’s indexed documents. Citations are returned only for source labels referenced by the generated answer.
 
 ## Health
 Spring Boot Actuator exposes `/actuator/health`.
