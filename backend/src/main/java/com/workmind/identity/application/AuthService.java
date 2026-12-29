@@ -3,7 +3,6 @@ package com.workmind.identity.application;
 import com.workmind.identity.api.AuthLoginRequest;
 import com.workmind.identity.api.AuthRegisterRequest;
 import com.workmind.identity.api.AuthResponse;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,6 +17,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 @Service
@@ -40,6 +40,9 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(AuthRegisterRequest request) {
+        if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must not exceed 72 UTF-8 bytes.");
+        }
         String email = normalizeEmail(request.email());
         Boolean exists = jdbcTemplate.queryForObject(
                 "SELECT EXISTS (SELECT 1 FROM app_users WHERE email = ?)",
