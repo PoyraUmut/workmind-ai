@@ -97,4 +97,4 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api` requests to the backend at `http://localhost:8080`. For a production bundle, run `npm run build`. The access token and chat history are currently held in browser memory only; refreshing the page signs the user out and clears the current chat.
+Open `http://localhost:5173`. Vite proxies `/api` requests to the backend at `http://localhost:8080`. For a production bundle, run `npm run build`. The access token remains in browser memory; refreshing the page signs the user out. Conversation messages and citations are stored in PostgreSQL and are restored after the user signs in again.
