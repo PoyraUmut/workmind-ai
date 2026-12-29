@@ -25,7 +25,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 ## Immediate next actions
 1. Confirm CI for the PDF ingestion changes and fix any failures.
 2. Add Maven Wrapper and keep CI reproducible.
-3. Implement embeddings, pgvector storage/retrieval, and source citations.
+3. Implement chat RAG orchestration and return source citations in chat responses.
 4. Add identity, organization/document ownership, and permission-aware retrieval before enabling upload outside local development.
 5. Add integration tests for PostgreSQL migrations and PDF ingestion.
 6. Add controlled tool calling and conversation persistence.
