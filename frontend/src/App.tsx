@@ -1,13 +1,7 @@
-import { FormEvent, useRef, useState } from "react";
-import {
-  askQuestion,
-  AuthResponse,
-  ChatResponse,
-  DocumentUploadResponse,
-  login,
-  register,
-  uploadDocument
-} from "./api";
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { askQuestion, login, register, uploadDocument } from "./api";
+import type { AuthResponse, ChatResponse, DocumentUploadResponse } from "./api";
 
 type AuthMode = "login" | "register";
 type Message = {
@@ -198,9 +192,6 @@ export default function App() {
         </div>
         <div className="sidebar-section-label">WORKSPACE TOOLS</div>
         <div className="nav-item active"><span className="nav-icon">✳</span> Knowledge assistant</div>
-        {session.role === "OWNER" || session.role === "ADMIN" ? (
-          <div className="nav-item"><span className="nav-icon">▤</span> Document library</div>
-        ) : null}
         <div className="sidebar-bottom">
           <div className="security-note">
             <span className="security-icon">⌑</span>
