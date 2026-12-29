@@ -60,6 +60,7 @@ Last updated: 2026-12-29
 - [x] Docker Compose now defines PostgreSQL, backend, and frontend services with database health dependency and persistent database/document storage.
 - [x] Container CI run 3 successfully validated Compose configuration and built both backend and frontend images on commit `e3e7f74cd8b96db6aba2cfc2679844a96f939440`.
 - [x] Container CI run 7 passed on commit `df63082d5c28049610ae5669fe698ccabf989221`: validated Compose, built both images, started PostgreSQL/backend/frontend, verified `/actuator/health` and the frontend HTML response, and cleaned up.
+- [x] Container CI run 9 repeated the complete Compose smoke test successfully on commit `954b70886b33601039f2322a9c8f7fdc305cf660` with Flyway V6 and the RAG evaluation fixture present.
 - [x] KnowledgeSearchService unit tests verify organization metadata filtering, result-limit clamping, similarity threshold, and filename/page metadata mapping.
 - [x] Added a representative RAG evaluation fixture and docs covering grounded answers, abstention, prompt injection, follow-up context, and tenant isolation.
 - [x] Backend CI run 89 passed all 14 tests (0 failures, 0 skips) on commit `c03dbe00cdd84ee20da03bf888206dc854b817cd`.
