@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Verified repository implementation
 
@@ -19,6 +19,7 @@ Last updated: 2026-12-29
 - [x] RAG evaluation starter cases and evaluation rubric documented. These are fixtures, not measured live-model results.
 - [x] OpenAPI/Swagger UI dependency 2.10.3 added for Spring Boot 3.5 compatibility; documentation routes are permitted by the stateless security filter chain. Backend CI run 92 passed all 14 tests (0 failures, 0 skips); Container CI run 11 passed full Compose startup and HTTP smoke checks on commit `39af051803adfd5cf6517659ffe05bffe855e5d9`.
 - [x] Document ingestion unit tests now exercise PDFBox page-aware extraction, chunk persistence handoff, and embedding-index handoff with controlled dependencies. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit `42d6d09abd1974a0a62224ce6615ff28f1344885`.
+- [x] Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and wrapper properties pinned to Maven 3.9.16. The wrapper itself ran the full backend test suite successfully: 16 tests, 0 failures, 0 skips, in GitHub Actions run [52615519475](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615519475).
 
 ## Runtime verification still required
 
@@ -32,7 +33,7 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Remaining work
 
-- [ ] Add Maven Wrapper using the official Maven Wrapper generation process; do not handcraft a substitute wrapper.
+- [ ] Switch the regular backend CI workflow to the committed Maven Wrapper and verify the resulting run.
 - [ ] Add a live/opt-in model evaluation runner after creating a synthetic policy corpus and strict cost guardrails.
 - [ ] Add an opt-in integration test for the complete PDF-to-real-embedding-to-pgvector retrieval path; current PDF ingestion unit tests mock the embedding adapter.
 - [ ] Decide whether manager approval/rejection is needed for the portfolio workflow; it is not implemented.
@@ -41,4 +42,4 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Current milestone
 
-Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Docker Compose has passed a GitHub Actions smoke test. API documentation has been added; Backend CI run 92 and Container CI run 11 passed. Live OpenAI behavior and user-local runtime behavior remain unverified.
+Core portfolio vertical slices are implemented: authenticated document RAG, persistent cited conversations, a read-only AI tool, and a confirmation-gated business workflow. Swagger/OpenAPI support and the API documentation disable switch passed Backend CI and Container CI. The official Maven Wrapper has been generated and executed successfully with all 16 backend tests passing. Live OpenAI behavior and user-local runtime behavior remain unverified.
