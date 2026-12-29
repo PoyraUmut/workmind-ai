@@ -1,0 +1,25 @@
+# WorkMind AI
+
+Enterprise knowledge and workflow assistant demonstrating practical LLM application development with Java and Spring AI.
+
+Employees ask questions about approved company documents. The system retrieves relevant passages, generates grounded answers, and cites actual sources. A later workflow layer may invoke narrowly scoped business tools, with authorization and explicit confirmation handled by application code.
+
+## Planned capabilities
+- LLM chat with configurable prompts and safe error handling
+- PDF ingestion, chunking, embeddings, and PostgreSQL/pgvector retrieval
+- Permission-aware answers with source citations
+- Controlled tool calling with validation, authorization, and confirmation
+- Conversation history, React interface, tests, and Docker-based setup
+
+Only features marked verified in [project status](docs/PROJECT_STATUS.md) are implemented. No runtime feature is currently claimed as tested.
+
+## Stack
+Java 21, Spring Boot 3.x, compatible Spring AI 1.x, PostgreSQL + pgvector, React, Docker Compose, JUnit 5, and Testcontainers. Exact versions must be checked for compatibility and pinned before implementation.
+
+## Documentation
+- [Status](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md)
+- [AI design](docs/AI_DESIGN.md) · [Development rules](docs/DEVELOPMENT_GUIDELINES.md)
+- [Setup](docs/SETUP.md) · [Decisions](docs/DECISIONS.md) · [Agent handoff](docs/HANDOFF.md)
+
+## Security
+Never commit API keys, passwords, access tokens, private documents, or production data. Retrieved documents and model output are untrusted. The model is never an authorization boundary.
