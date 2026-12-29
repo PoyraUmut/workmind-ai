@@ -25,6 +25,8 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 - React + TypeScript UI is implemented for registration/login, PDF upload, cited chat, and persistent conversation history; Vite proxies API requests to the backend.
 - Frontend CI run 8 passed the TypeScript check and production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`.
 - Conversation history is stored per user, with messages and citations. Backend CI run 67 passed all 11 tests, including Testcontainers coverage for conversation persistence and ownership isolation.
+- A first Spring AI `@Tool` is exposed per request: `listIndexedCompanyDocuments`. It returns only indexed-document metadata for the JWT-verified organization; it has no write capability. Backend CI run 72 passed all 11 tests on commit `89d6959d50a02d97818ef75ac0880370e846e0c4`.
+- Frontend CI run 8 passed the TypeScript check and production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`.
 - No local Docker Compose startup, browser flow, or live OpenAI chat/embedding call is verified.
 - No user-side action currently blocks further repository work.
 
@@ -32,7 +34,7 @@ Repository docs are authoritative. Do not rely on chat history where it conflict
 1. Add Maven Wrapper and keep CI reproducible.
 2. Add PostgreSQL/Testcontainers integration tests for migrations, vector metadata filters, and document ingestion.
 3. Add document-level ACLs if the product requires private documents within one organization.
-4. Add narrowly scoped tool calling with application authorization and explicit confirmation.
+4. Expand tool calling carefully: add a pending-action/confirmation flow before any write-capable tool. Never let the model directly execute a state-changing action.
 5. Add evaluation, deployment, and operational safeguards.
 6. Add Maven Wrapper and complete production-readiness checks.
 7. Update status and this handoff after meaningful milestones.
