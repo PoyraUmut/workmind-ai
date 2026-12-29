@@ -17,6 +17,9 @@ Last updated: 2026-12-29
 - [x] Database initialization script enables the pgvector extension.
 - [x] PostgreSQL JDBC persistence and Flyway migration support added.
 - [x] PDF upload validation and page-aware PDFBox text extraction authored.
+- [x] OpenAI `text-embedding-3-small` embedding configuration and Spring AI PgVectorStore added.
+- [x] Uploaded chunks are indexed in pgvector with document, filename, page, and chunk metadata.
+- [x] Internal document-scoped vector search returns source text and original page metadata.
 - [x] Bounded overlapping chunking and chunk unit tests authored.
 - [x] Document metadata and page-aware chunks persisted in PostgreSQL.
 - [x] Local filesystem document storage adapter added; upload disabled by default until authorization exists.
@@ -34,7 +37,7 @@ The GitHub Actions result proves the backend compiled and the authored controlle
 - [ ] Add Maven Wrapper.
 - [ ] Verify PostgreSQL/Flyway startup and PDF upload end-to-end in a local environment.
 - [ ] Add document access control and tenant-aware document ownership.
-- [ ] Add embeddings, pgvector storage/retrieval, and source citations.
+- [ ] Add chat RAG orchestration and return verified source citations in chat responses.
 - [ ] Add identity and permission-aware retrieval.
 - [ ] Add controlled tool calling and confirmation.
 - [ ] Add conversation persistence and React UI.
