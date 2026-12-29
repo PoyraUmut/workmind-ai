@@ -61,7 +61,7 @@ From repository root (Windows PowerShell):
 .\backend\mvnw.cmd -f backend/pom.xml -B -ntp spring-boot:run
 ```
 
-The repository includes the official Apache Maven Wrapper 3.3.4 in `backend/`, pinned to Maven 3.9.16. On Windows PowerShell, use `.\backend\mvnw.cmd`; on macOS/Linux, use `./backend/mvnw`. CI uses the same wrapper, so local and CI builds share the Maven version.
+The repository includes the official Apache Maven Wrapper 3.3.4 in `backend/`, pinned to Maven 3.9.16 with a SHA-256 checksum for the downloaded distribution. On Windows PowerShell, use `.\backend\mvnw.cmd`; on macOS/Linux, use `./backend/mvnw`. CI uses the same wrapper, so local and CI builds share the Maven version.
 
 ## API documentation
 
