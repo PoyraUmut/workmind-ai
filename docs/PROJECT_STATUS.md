@@ -33,7 +33,7 @@ CI validates automated tests and container startup in GitHub Actions. It does no
 
 ## Remaining work
 
-- [x] Switch the regular Backend CI workflow to the committed Maven Wrapper. The first wrapper-based Backend CI run [52615989415](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615989415) passed: 17 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
+- [x] Switch the regular Backend CI workflow to the committed Maven Wrapper. The first wrapper-based Backend CI run [52615843315](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615843315) passed 16/16 tests. After adding the opt-in live evaluation test, Backend CI run [52615989415](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615989415) passed 17 tests with 0 failures, 0 errors, and 1 intentionally skipped live evaluation. Container CI run [52615989732](https://github.com/PoyraUmut/workmind-ai/actions/runs/52615989732) passed Compose validation, both image builds, full-stack startup, backend health, and frontend HTTP response on the same commit.
 - [x] Add a synthetic fictional policy corpus and an opt-in live RAG evaluation test with a two-question cap, 300-token chat output limit, and no real customer data. It is skipped in normal CI unless `WORKMIND_LIVE_EVAL=true`; live provider execution remains unverified.
 - [ ] Verify the opt-in live RAG evaluation test in a controlled local environment with Docker and an API key. Add deterministic pgvector integration coverage with test embeddings if useful; the live runner currently exercises the real provider path.
 - [ ] Decide whether manager approval/rejection is needed for the portfolio workflow; it is not implemented.
