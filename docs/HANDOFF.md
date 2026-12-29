@@ -27,20 +27,19 @@ Repository documentation is authoritative. Do not rely on chat history where it 
 - DocumentIngestionServiceTest now generates a real one-page PDF with PDFBox and verifies extracted page text is handed to relational persistence and the embedding index adapter. Backend CI run 93 passed all 16 tests (0 failures, 0 skips) on commit 42d6d09abd1974a0a62224ce6615ff28f1344885. The embedding adapter itself is mocked in this unit test; live OpenAI/pgvector integration remains unverified.
 - Official Apache Maven Wrapper Plugin 3.3.4 generated `backend/mvnw`, `backend/mvnw.cmd`, and `backend/.mvn/wrapper/maven-wrapper.properties`, pinned to Maven 3.9.16. GitHub Actions executed the wrapper and passed all 16 backend tests (0 failures, 0 skips) in run 52615519475. The one-time bootstrap workflow removed itself after committing the generated files.
 - Added `backend/src/test/resources/evaluation/synthetic-policy-corpus.txt` and `LiveRagEvaluationTest`. It is gated by `WORKMIND_LIVE_EVAL=true`, uses one generated one-page synthetic PDF, makes two fixed chat requests, caps chat output at 300 tokens, and requires Docker plus `OPENAI_API_KEY`. It tests a cited answer, embedded prompt-injection resistance, and abstention. It has not been run with a real API key.
-- Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`; its first wrapper-based run is in progress/awaiting verification.
+- Regular Backend CI now invokes `./mvnw -B -ntp test` from `backend/`. First wrapper-based run 52615989415 passed: 17 tests, 0 failures, 0 errors, and 1 intentionally skipped opt-in live evaluation.
 - No user-local Docker Compose startup, browser flow, or live OpenAI request is verified. Upload remains disabled by default.
 
 ## Immediate next actions
-1. Verify the first regular Backend CI run using the committed Maven Wrapper. If it fails, inspect logs and fix the wrapper invocation.
-2. When a safe local API key and Docker are available, run the opt-in synthetic RAG evaluation exactly as documented in `docs/EVALUATION.md`; record actual pass/fail and provider usage without storing secrets.
-3. Add deterministic pgvector integration coverage with test embeddings only if it closes a real gap not already covered by Testcontainers and the live evaluation.
-4. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
+1. When a safe local API key and Docker are available, run the opt-in synthetic RAG evaluation exactly as documented in `docs/EVALUATION.md`; record actual pass/fail and provider usage without storing secrets.
+2. Review whether deterministic pgvector integration coverage with test embeddings adds value beyond existing Testcontainers and the opt-in live evaluation.
+3. Keep production deployment safeguards distinct from the portfolio/local Compose setup. Do not expose the app publicly until secrets, TLS, storage, backups, monitoring, and auth controls are addressed.
 
 ## Local-only verification
 When the user has PC access:
 1. Copy .env.example to .env; set a real OPENAI_API_KEY, a strong JWT_SECRET, and DOCUMENT_UPLOAD_ENABLED=true for local testing only. Never commit .env or ask the user to paste secrets into chat.
 2. Run docker compose up -d --build and open http://localhost:3000.
-3. Run backend tests with `backend\\mvnw.cmd -f backend/pom.xml -B -ntp test` (Windows PowerShell), or `./backend/mvnw -f backend/pom.xml -B -ntp test` (macOS/Linux).
+3. Run backend tests with `.\\backend\\mvnw.cmd -f backend/pom.xml -B -ntp test` (Windows PowerShell), or `./backend/mvnw -f backend/pom.xml -B -ntp test` (macOS/Linux).
 4. Register an organization, upload a small text-based PDF, wait for INDEXED, ask a question answered by that PDF, and verify the filename/page citation.
 5. Ask the assistant to prepare a leave request with dates and reason. Verify no leave request is submitted before clicking Confirm; then verify one SUBMITTED request exists and repeated confirmation creates no duplicate.
 6. Verify a second user cannot access the first user's conversation or pending leave draft; verify unauthenticated API requests are rejected.
