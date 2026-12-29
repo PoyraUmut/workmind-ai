@@ -18,12 +18,12 @@ public class DocumentRepository {
     }
 
     @Transactional
-    public void save(UUID id, String filename, String storagePath, int pageCount,
+    public void save(UUID id, UUID organizationId, UUID userId, String filename, String storagePath, int pageCount,
                      List<ChunkRecord> chunks, OffsetDateTime createdAt) {
         jdbcTemplate.update("""
-                INSERT INTO documents (id, filename, storage_path, page_count, status, created_at)
-                VALUES (?, ?, ?, ?, 'PENDING_EMBEDDING', ?)
-                """, id, filename, storagePath, pageCount, createdAt);
+                INSERT INTO documents (id, organization_id, uploaded_by, filename, storage_path, page_count, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'PENDING_EMBEDDING', ?)
+                """, id, organizationId, userId, filename, storagePath, pageCount, createdAt);
         for (int index = 0; index < chunks.size(); index++) {
             ChunkRecord chunk = chunks.get(index);
             jdbcTemplate.update("""
