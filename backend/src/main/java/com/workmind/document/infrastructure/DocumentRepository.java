@@ -22,7 +22,7 @@ public class DocumentRepository {
                      List<ChunkRecord> chunks, OffsetDateTime createdAt) {
         jdbcTemplate.update("""
                 INSERT INTO documents (id, filename, storage_path, page_count, status, created_at)
-                VALUES (?, ?, ?, ?, 'INGESTED', ?)
+                VALUES (?, ?, ?, ?, 'PENDING_EMBEDDING', ?)
                 """, id, filename, storagePath, pageCount, createdAt);
         for (int index = 0; index < chunks.size(); index++) {
             ChunkRecord chunk = chunks.get(index);
@@ -31,6 +31,12 @@ public class DocumentRepository {
                     VALUES (?, ?, ?, ?)
                     """, id, index, chunk.pageNumber(), chunk.content());
         }
+    }
+
+    @Transactional
+    public void updateStatus(UUID id, String status, OffsetDateTime indexedAt) {
+        jdbcTemplate.update("UPDATE documents SET status = ?, indexed_at = ? WHERE id = ?",
+                status, indexedAt, id);
     }
 
     public record ChunkRecord(int pageNumber, String content) {
