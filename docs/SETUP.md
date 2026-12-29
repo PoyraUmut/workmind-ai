@@ -14,6 +14,7 @@ Copy `.env.example` to `.env` and replace placeholder values. Never commit the r
 Important variables:
 - `OPENAI_API_KEY`: required for live OpenAI requests
 - `OPENAI_CHAT_MODEL`: defaults to `gpt-4.1-mini`
+- `OPENAI_EMBEDDING_MODEL`: defaults to `text-embedding-3-small`; a valid OpenAI API key is required for document indexing
 - `SERVER_PORT`: defaults to `8080`
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`: local database settings
 - `DOCUMENT_STORAGE_LOCATION`: local document file storage directory
@@ -43,7 +44,7 @@ The Maven Wrapper will be added so contributors can build without separately ins
 
 ## PDF document ingestion
 
-The backend exposes `POST /api/v1/documents` as a multipart request with a `file` field. It accepts readable, text-based PDFs up to 10 MB and 200 pages, extracts text page by page, chunks the text with bounded overlap, and stores document metadata/chunks in PostgreSQL. Original files are stored under `DOCUMENT_STORAGE_LOCATION`.
+The backend exposes `POST /api/v1/documents` as a multipart request with a `file` field. It accepts readable, text-based PDFs up to 10 MB and 200 pages, extracts text page by page, chunks the text with bounded overlap, and stores document metadata/chunks in PostgreSQL, then creates embeddings and indexes them in pgvector. Original files are stored under `DOCUMENT_STORAGE_LOCATION`. The upload response reports `INDEXED` or `EMBEDDING_FAILED`.
 
 Document upload is disabled by default because identity, tenant isolation, and document-level authorization are not implemented yet. For local-only development, set `DOCUMENT_UPLOAD_ENABLED=true`. Do not expose this endpoint on a public or production deployment until the identity and permission-aware retrieval milestone is complete. Scanned/image-only PDFs are not OCR-processed and will be rejected when no text can be extracted.
 
