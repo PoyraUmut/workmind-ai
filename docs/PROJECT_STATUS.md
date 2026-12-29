@@ -44,6 +44,7 @@ Last updated: 2026-12-29
 - [x] Bounded prior conversation context (last 10 messages, max 8,000 characters) is used for reference resolution and retrieval; retrieved documents remain the only evidence for company facts.
 - [x] PostgreSQL integration coverage verifies conversation/message/citation persistence and user isolation. Backend CI run 67 passed all 11 tests (0 failures, 0 skips) on commit `5d411a990516a1ac86a62de503ca74f691986109`.
 - [x] React UI supports creating new chats, listing recent conversations, switching conversations, and restoring persisted messages/citations after sign-in.
+- [x] Frontend CI run 8 passed the TypeScript check and Vite production build on commit `e0d687b3a15de90aeb6713ec2e8570459ee3fb55`.
 
 ## Runtime verification still needed
 - [x] Flyway migrations, PostgreSQL tables, pgvector extension, and PgVectorStore schema verified in a PostgreSQL 17 Testcontainers environment in CI.
