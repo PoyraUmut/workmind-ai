@@ -1,6 +1,9 @@
 package com.workmind;
 
 import com.workmind.document.infrastructure.DocumentRepository;
+import com.workmind.chat.api.ChatResponse;
+import com.workmind.chat.infrastructure.ConversationRepository;
+import org.springframework.web.server.ResponseStatusException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -32,6 +35,9 @@ class DatabaseIntegrationTest {
 
     @Autowired
     private DocumentRepository documentRepository;
+
+    @Autowired
+    private ConversationRepository conversationRepository;
 
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
@@ -109,4 +115,43 @@ class DatabaseIntegrationTest {
                 documentId
         )).isEqualTo("INDEXED");
     }
+    @Test
+    void persistsConversationHistoryAndEnforcesUserOwnership() {
+        UUID organizationId = UUID.randomUUID();
+        UUID ownerId = UUID.randomUUID();
+        UUID otherUserId = UUID.randomUUID();
+        UUID documentId = UUID.randomUUID();
+        OffsetDateTime now = OffsetDateTime.now();
+        jdbcTemplate.update("INSERT INTO organizations (id, name, created_at) VALUES (?, ?, ?)",
+                organizationId, "Conversation Test Org", now);
+        jdbcTemplate.update("""
+                INSERT INTO app_users (id, organization_id, full_name, email, password_hash, role, created_at)
+                VALUES (?, ?, ?, ?, ?, 'OWNER', ?), (?, ?, ?, ?, ?, 'ADMIN', ?)
+                """, ownerId, organizationId, "Owner", ownerId + "@example.test", "hash", now,
+                otherUserId, organizationId, "Other User", otherUserId + "@example.test", "hash", now);
+        documentRepository.save(documentId, organizationId, ownerId, "handbook.pdf", "/tmp/handbook.pdf",
+                2, List.of(), now);
+
+        UUID conversationId = conversationRepository.createOrValidate(
+                null, organizationId, ownerId, "What is the leave policy?");
+        conversationRepository.saveMessage(conversationId, "USER", "What is the leave policy?", List.of());
+        conversationRepository.saveMessage(conversationId, "ASSISTANT", "See page 2 [S1].",
+                List.of(new ChatResponse.Citation("S1", documentId, "handbook.pdf", 2)));
+
+        assertThat(conversationRepository.findAll(organizationId, ownerId))
+                .extracting("id")
+                .containsExactly(conversationId);
+        assertThat(conversationRepository.findMessages(conversationId, organizationId, ownerId))
+                .hasSize(2)
+                .satisfies(messages -> {
+                    assertThat(messages.get(0).role()).isEqualTo("USER");
+                    assertThat(messages.get(1).citations()).containsExactly(
+                            new ChatResponse.Citation("S1", documentId, "handbook.pdf", 2));
+                });
+        assertThat(conversationRepository.findAll(organizationId, otherUserId)).isEmpty();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() ->
+                        conversationRepository.findMessages(conversationId, organizationId, otherUserId))
+                .isInstanceOf(ResponseStatusException.class);
+    }
+
 }
