@@ -21,5 +21,9 @@ Java 21, Spring Boot 3.x, compatible Spring AI 1.x, PostgreSQL + pgvector, React
 - [AI design](docs/AI_DESIGN.md) · [Development rules](docs/DEVELOPMENT_GUIDELINES.md)
 - [Setup](docs/SETUP.md) · [Decisions](docs/DECISIONS.md) · [Agent handoff](docs/HANDOFF.md)
 
+## Current implementation state
+
+The backend chat endpoint and its controller tests are implemented. The backend Maven build and tests passed in [GitHub Actions run 1](https://github.com/PoyraUmut/workmind-ai/actions/runs/52581047011). This verifies compilation and the controller tests for that commit; it does not yet verify a live OpenAI request, local application startup, or Docker database startup. See [project status](docs/PROJECT_STATUS.md) for the exact verification record.
+
 ## Security
 Never commit API keys, passwords, access tokens, private documents, or production data. Retrieved documents and model output are untrusted. The model is never an authorization boundary.
